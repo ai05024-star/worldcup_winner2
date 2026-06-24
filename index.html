@@ -99,7 +99,7 @@
           
           <!-- South Korea (Left Team) - Stacked Vertically -->
           <div class="flex flex-col items-center justify-center text-center">
-            <!-- Rectangular crisp flag with White crisp background with zero reddish overlays -->
+            <!-- Rectangular flag with White background -->
             <div class="w-11 h-7 xs:w-12 xs:h-8 rounded border border-white/25 overflow-hidden bg-white shadow-md flex-shrink-0">
               <img src="https://flagcdn.com/w160/kr.png" alt="대한민국 국기" class="w-full h-full object-cover">
             </div>
@@ -128,7 +128,7 @@
 
           <!-- South Africa (Right Team) - Stacked Vertically -->
           <div class="flex flex-col items-center justify-center text-center">
-            <!-- Rectangular crisp flag -->
+            <!-- Rectangular flag -->
             <div class="w-11 h-7 xs:w-12 xs:h-8 rounded border border-white/25 overflow-hidden bg-slate-100 shadow-md flex-shrink-0">
               <img src="https://flagcdn.com/w160/za.png" alt="남아프리카 공화국 국기" class="w-full h-full object-cover">
             </div>
@@ -184,7 +184,7 @@
             <button onclick="applyManualScore()" class="flex-1 py-1 bg-red-600 hover:bg-red-500 active:scale-95 text-xs font-bold text-white rounded-lg transition-all">
               변경값 반영
             </button>
-            <button onclick="toggleManualScores()" class="py-1 px-2.5 bg-slate-800 text-slate-300 text-xs rounded-lg hover:bg-slate-700">
+            <button onclick="toggleManualScores()" class="py-1 px-2.5 bg-slate-850 text-slate-300 text-xs rounded-lg hover:bg-slate-700">
               닫기
             </button>
           </div>
@@ -220,7 +220,7 @@
               <div class="grid grid-cols-2 gap-2.5">
                 <div class="space-y-0.5">
                   <label class="text-[10px] xs:text-[11px] font-bold text-slate-500">소속 파트</label>
-                  <select id="select-part" onchange="populateNames()" required class="w-full py-2 px-2 bg-white border border-slate-200 rounded-xl text-[11px] xs:text-xs text-slate-800 focus:outline-none focus:border-korRed font-medium">
+                  <select id="select-part" onchange="populateNames()" required class="w-full py-2 px-2 bg-white border border-slate-200 rounded-xl text-[11px] xs:text-xs text-slate-800 focus:outline-none focus:border-korRed font-medium font-sans">
                     <option value="">-- 선택 --</option>
                     <option value="장기보험지원실장">장기보험지원실장</option>
                     <option value="장기영업추진팀장">장기영업추진팀장</option>
@@ -231,7 +231,7 @@
                 </div>
                 <div class="space-y-0.5">
                   <label class="text-[10px] xs:text-[11px] font-bold text-slate-500">참여자 이름</label>
-                  <select id="select-name" required class="w-full py-2 px-2 bg-white border border-slate-200 rounded-xl text-[11px] xs:text-xs text-slate-800 focus:outline-none focus:border-korRed font-medium">
+                  <select id="select-name" required class="w-full py-2 px-2 bg-white border border-slate-200 rounded-xl text-[11px] xs:text-xs text-slate-800 focus:outline-none focus:border-korRed font-medium font-sans">
                     <option value="">-- 소속 우선 --</option>
                   </select>
                 </div>
@@ -289,7 +289,7 @@
         <!-- SECTION 2: STATUS TAB -->
         <div id="section-status" class="space-y-3.5 hidden">
           
-          <!-- Statistics Cards: Made tighter -->
+          <!-- Statistics Cards -->
           <div id="stats-dashboard" class="flex divide-x divide-slate-100 bg-slate-50 border border-slate-200/50 rounded-xl py-2 px-2 shadow-sm text-[10px] xs:text-xs justify-around items-center">
             <!-- Coffee Fund Card -->
             <div class="flex-1 flex items-center justify-center space-x-1.5 py-0.5">
@@ -374,21 +374,21 @@
 
     </div>
 
-    <!-- TOAST POPUP -->
-    <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-slate-100 py-2 px-3.5 rounded-xl text-[11px] flex items-center space-x-1.5 shadow-2xl transition-all duration-300 opacity-0 translate-y-4 z-50">
+    <!-- TOAST POPUP (With maximum layer priority z-[100] to display over all dialogs) -->
+    <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-slate-100 py-2.5 px-3.5 rounded-xl text-[11px] flex items-center space-x-1.5 shadow-2xl transition-all duration-300 opacity-0 translate-y-4 z-[100]">
       <i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i>
       <span id="toast-message">알림 메시지</span>
     </div>
 
-    <!-- CUSTOM CONFIRMATION DIALOG -->
-    <div id="confirm-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div class="bg-white p-4.5 rounded-2xl max-w-sm w-full space-y-3.5 shadow-xl border border-slate-100">
-        <div class="flex items-center space-x-2 text-korRed">
-          <i class="fa-solid fa-triangle-exclamation text-base"></i>
-          <h4 id="confirm-title" class="font-extrabold text-xs xs:text-sm text-slate-800">알림</h4>
+    <!-- CUSTOM CONFIRMATION DIALOG (Layout overflow-protected & Slimmed down) -->
+    <div id="confirm-modal" class="hidden fixed inset-0 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+      <div class="bg-white p-5 rounded-2xl w-full max-w-[290px] xs:max-w-[340px] shadow-2xl border border-slate-100 flex flex-col space-y-3.5 max-h-[85vh] overflow-y-auto no-scrollbar">
+        <div class="flex items-start space-x-2.5 text-korRed">
+          <i class="fa-solid fa-triangle-exclamation text-base mt-0.5"></i>
+          <h4 id="confirm-title" class="font-extrabold text-xs xs:text-sm text-slate-800 leading-snug">알림</h4>
         </div>
-        <p id="confirm-description" class="text-[11px] xs:text-xs text-slate-500 leading-relaxed"></p>
-        <div class="flex space-x-2 pt-1">
+        <p id="confirm-description" class="text-[11px] xs:text-xs text-slate-500 leading-relaxed whitespace-pre-line"></p>
+        <div class="flex space-x-2 pt-1.5">
           <button id="confirm-btn-no" class="flex-1 py-2 bg-slate-100 text-slate-600 hover:bg-slate-200 text-xs font-bold rounded-xl border border-slate-200">취소</button>
           <button id="confirm-btn-yes" class="flex-1 py-2 bg-korRed text-white font-bold text-xs rounded-xl hover:bg-korRed-dark">확인</button>
         </div>
@@ -396,8 +396,8 @@
     </div>
 
     <!-- ADMIN PIN PASSCODE DIALOG -->
-    <div id="admin-pin-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div class="bg-white p-4.5 rounded-2xl max-w-sm w-full space-y-3 shadow-xl border border-slate-100">
+    <div id="admin-pin-modal" class="hidden fixed inset-0 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+      <div class="bg-white p-5 rounded-2xl w-full max-w-[290px] xs:max-w-[340px] shadow-2xl border border-slate-100 flex flex-col space-y-3.5 max-h-[85vh] overflow-y-auto no-scrollbar">
         <div class="flex items-center space-x-2 text-slate-800">
           <i class="fa-solid fa-lock text-slate-500 text-sm"></i>
           <h4 class="font-extrabold text-xs xs:text-sm">동기화 관리자 비밀번호 확인</h4>
@@ -406,7 +406,7 @@
         <div>
           <input id="input-admin-pin" type="password" placeholder="비밀번호 4자리" class="w-full py-2 px-3 bg-slate-50 border border-slate-200 rounded-xl text-center font-bold tracking-widest text-slate-800 focus:outline-none focus:border-korRed transition-all text-xs">
         </div>
-        <div class="flex space-x-2 pt-1">
+        <div class="flex space-x-2 pt-1.5">
           <button onclick="closeAdminPinModal()" class="flex-1 py-2 bg-slate-100 text-slate-600 hover:bg-slate-200 text-xs font-bold rounded-xl border border-slate-200">취소</button>
           <button onclick="submitAdminPin()" class="flex-1 py-2 bg-slate-800 text-white font-bold text-xs rounded-xl hover:bg-slate-900">확인</button>
         </div>
@@ -414,8 +414,8 @@
     </div>
 
     <!-- ADMIN WRENCH LOCK MODAL -->
-    <div id="admin-wrench-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div class="bg-white p-4.5 rounded-2xl max-w-sm w-full space-y-3 shadow-xl border border-slate-100">
+    <div id="admin-wrench-modal" class="hidden fixed inset-0 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+      <div class="bg-white p-5 rounded-2xl w-full max-w-[290px] xs:max-w-[340px] shadow-2xl border border-slate-100 flex flex-col space-y-3.5 max-h-[85vh] overflow-y-auto no-scrollbar">
         <div class="flex items-center space-x-2 text-slate-800">
           <i class="fa-solid fa-screwdriver-wrench text-slate-500 text-sm"></i>
           <h4 class="font-extrabold text-xs xs:text-sm">수동 제어 관리자 비밀번호</h4>
@@ -424,7 +424,7 @@
         <div>
           <input id="input-wrench-pin" type="password" placeholder="비밀번호 4자리" class="w-full py-2 px-3 bg-slate-50 border border-slate-200 rounded-xl text-center font-bold tracking-widest text-slate-800 focus:outline-none focus:border-korRed transition-all text-xs">
         </div>
-        <div class="flex space-x-2 pt-1">
+        <div class="flex space-x-2 pt-1.5">
           <button onclick="closeAdminWrenchModal()" class="flex-1 py-2 bg-slate-100 text-slate-600 hover:bg-slate-200 text-xs font-bold rounded-xl border border-slate-200">취소</button>
           <button onclick="submitAdminWrenchPin()" class="flex-1 py-2 bg-slate-800 text-white font-bold text-xs rounded-xl hover:bg-slate-900">확인</button>
         </div>
@@ -432,8 +432,8 @@
     </div>
 
     <!-- ADMIN DELETE CONFIRM MODAL -->
-    <div id="admin-delete-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div class="bg-white p-4.5 rounded-2xl max-w-sm w-full space-y-3 shadow-xl border border-slate-100">
+    <div id="admin-delete-modal" class="hidden fixed inset-0 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+      <div class="bg-white p-5 rounded-2xl w-full max-w-[290px] xs:max-w-[340px] shadow-2xl border border-slate-100 flex flex-col space-y-3.5 max-h-[85vh] overflow-y-auto no-scrollbar">
         <div class="flex items-center space-x-2 text-slate-800">
           <i class="fa-solid fa-trash-can text-red-500 text-sm"></i>
           <h4 class="font-extrabold text-xs xs:text-sm text-slate-800">예측 기록 삭제 (관리자 인증)</h4>
@@ -442,9 +442,9 @@
         <div>
           <input id="input-delete-pin" type="password" placeholder="비밀번호 4자리" class="w-full py-2 px-3 bg-slate-50 border border-slate-200 rounded-xl text-center font-bold tracking-widest text-slate-800 focus:outline-none focus:border-korRed transition-all text-xs">
         </div>
-        <p class="text-[9.5px] text-red-500 font-extrabold text-center bg-red-50 py-1.5 rounded-lg border border-red-100 leading-normal">
+        <div class="text-[10px] text-red-500 font-bold text-center bg-red-50 py-2 px-1 rounded-xl border border-red-100/50 leading-relaxed">
           ⚠️ *수정 필요 시, 전인화 사원 문의
-        </p>
+        </div>
         <div class="flex space-x-2 pt-1">
           <button onclick="closeAdminDeleteModal()" class="flex-1 py-2 bg-slate-100 text-slate-600 hover:bg-slate-200 text-xs font-bold rounded-xl border border-slate-200">취소</button>
           <button onclick="submitAdminDeletePin()" class="flex-1 py-2 bg-slate-800 text-white font-bold text-xs rounded-xl hover:bg-slate-900">삭제 승인</button>
@@ -453,12 +453,12 @@
     </div>
 
     <!-- GLOBAL MATCH PREDICT PROBABILITY MODAL -->
-    <div id="global-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div class="bg-white p-4.5 rounded-2xl max-w-sm w-full space-y-3.5 shadow-xl border border-slate-100">
+    <div id="global-modal" class="hidden fixed inset-0 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+      <div class="bg-white p-5 rounded-2xl w-full max-w-[290px] xs:max-w-[340px] shadow-2xl border border-slate-100 flex flex-col space-y-3.5 max-h-[85vh] overflow-y-auto no-scrollbar">
         <div class="flex justify-between items-center pb-2 border-b border-slate-100">
           <h3 class="text-xs font-extrabold text-slate-700 flex items-center space-x-1.5">
             <i class="fa-solid fa-chart-line text-korRed"></i>
-            <span>GLOBAL 실시간 매치 승리 확률</span>
+            <span>GLOBAL 실시간 승리 확률</span>
           </h3>
           <button onclick="closeGlobalModal()" class="text-slate-400 hover:text-slate-600 w-7 h-7 flex items-center justify-center rounded-lg hover:bg-slate-50 active:scale-90 transition-all">
             <i class="fa-solid fa-xmark"></i>
@@ -468,13 +468,13 @@
         <div class="space-y-3 pt-1">
           <!-- Main Polymarket distribution bar -->
           <div class="flex h-5 rounded-lg overflow-hidden border border-slate-200 shadow-inner">
-            <div class="bg-gradient-to-r from-red-500 to-rose-400 flex items-center justify-center text-[9.5px] font-bold text-white transition-all" style="width: 59%">
+            <div class="bg-gradient-to-r from-red-500 to-rose-400 flex items-center justify-center text-[9px] font-bold text-white transition-all" style="width: 59%">
               대한민국 (59%)
             </div>
-            <div class="bg-slate-300 flex items-center justify-center text-[9.5px] font-bold text-slate-700 transition-all" style="width: 25%">
+            <div class="bg-slate-300 flex items-center justify-center text-[9px] font-bold text-slate-700 transition-all" style="width: 25%">
               무 (25%)
             </div>
-            <div class="bg-gradient-to-r from-emerald-500 to-teal-400 flex items-center justify-center text-[9.5px] font-bold text-white transition-all" style="width: 18%">
+            <div class="bg-gradient-to-r from-emerald-500 to-teal-400 flex items-center justify-center text-[9px] font-bold text-white transition-all" style="width: 18%">
               남아공 (18%)
             </div>
           </div>
@@ -514,8 +514,8 @@
     </div>
 
     <!-- PAYMENT & FINAL CONFIRMATION MODAL -->
-    <div id="payment-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div class="bg-white p-4.5 rounded-2xl max-w-sm w-full space-y-3.5 shadow-xl border border-slate-100">
+    <div id="payment-modal" class="hidden fixed inset-0 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+      <div class="bg-white p-5 rounded-2xl w-full max-w-[290px] xs:max-w-[340px] shadow-2xl border border-slate-100 flex flex-col space-y-3.5 max-h-[85vh] overflow-y-auto no-scrollbar">
         <div class="text-center space-y-2">
           <div class="w-11 h-11 bg-amber-50 rounded-full flex items-center justify-center text-amber-500 mx-auto border border-amber-100">
             <i class="fa-solid fa-mug-hot text-lg"></i>
@@ -524,10 +524,10 @@
         </div>
         
         <!-- Account detail box -->
-        <div id="payment-account-section" class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-center space-y-2">
+        <div id="payment-account-section" class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-center space-y-2 flex flex-col justify-center">
           <p class="text-[10px] xs:text-[11px] font-bold text-slate-500">커피값 계좌 입금</p>
-          <p id="account-text" class="text-xs xs:text-sm font-black text-slate-800 tracking-tight">국민은행 49290104001502 전인화</p>
-          <button onclick="copyAccountToClipboard()" class="py-1 px-2.5 bg-white border border-slate-200 hover:bg-slate-50 text-[10px] font-bold text-slate-600 rounded-lg shadow-sm flex items-center justify-center space-x-1 mx-auto active:scale-95 transition-all">
+          <p id="account-text" class="text-xs xs:text-[13px] font-black text-slate-800 tracking-tight leading-normal">국민은행 49290104001502 전인화</p>
+          <button onclick="copyAccountToClipboard()" class="py-1 px-2.5 bg-white border border-slate-200 hover:bg-slate-50 text-[10px] font-bold text-slate-600 rounded-lg shadow-sm flex items-center justify-center space-x-1 mx-auto active:scale-95 transition-all mt-1">
             <i class="fa-regular fa-copy"></i>
             <span>복사하기</span>
           </button>
@@ -544,28 +544,6 @@
             <button onclick="closePaymentModal()" class="flex-1 py-2 bg-slate-100 text-slate-600 hover:bg-slate-200 text-xs font-bold rounded-xl border border-slate-200">취소</button>
             <button onclick="commitFinalBet()" class="flex-1 py-2 bg-slate-800 text-white font-bold text-xs rounded-xl hover:bg-slate-900 shadow-sm">최종 제출</button>
           </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- USER AGREEMENT MERGE DATA MODAL -->
-    <div id="merge-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div class="bg-white p-4.5 rounded-2xl max-w-sm w-full space-y-3.5 shadow-xl border border-slate-100">
-        <div class="flex items-center space-x-2 text-blue-600">
-          <i class="fa-solid fa-cloud-arrow-down text-base"></i>
-          <h4 class="font-extrabold text-xs xs:text-sm text-slate-800">동료의 데이터를 발견했습니다!</h4>
-        </div>
-        <p class="text-[11px] xs:text-xs text-slate-500 leading-relaxed">팀원이 전달한 예측 목록이 링크에 포함되어 있습니다. 기존 리스트에 어떻게 병합할까요?</p>
-        <div class="flex flex-col space-y-1.5 pt-1">
-          <button onclick="resolveMerge('merge')" class="w-full py-2 bg-blue-600 text-white font-bold text-xs rounded-xl hover:bg-blue-700">
-            합치기 (기존 내역에 동료 예측 추가)
-          </button>
-          <button onclick="resolveMerge('overwrite')" class="w-full py-2 bg-slate-100 text-slate-700 font-bold text-xs rounded-xl hover:bg-slate-200 border border-slate-200">
-            덮어쓰기 (공유받은 내역만 새로 보기)
-          </button>
-          <button onclick="resolveMerge('cancel')" class="w-full py-2 bg-white text-slate-400 text-xs font-bold rounded-xl hover:text-slate-500">
-            무시하고 기존 내 데이터 유지
-          </button>
         </div>
       </div>
     </div>
@@ -590,7 +568,50 @@
 
   </div>
 
-  <script>
+  <!-- Firebase & Core Application Scripts (RULE 1, 2, 3 Compliant) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInWithCustomToken, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // 1. Initializing Firebase configurations securely (RULE 1 & 3)
+    let firebaseConfig = {};
+    try {
+      firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {
+        apiKey: "dummy-key",
+        authDomain: "dummy-domain",
+        projectId: "dummy-project",
+        storageBucket: "dummy-bucket",
+        messagingSenderId: "dummy-sender",
+        appId: "dummy-app"
+      };
+    } catch(e) {
+      console.warn("Using fallback firebase config");
+    }
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+    // Global in-memory reactive states synchronized with cloud
+    let betsState = [];
+    let liveMatchState = {
+      status: "UPCOMING",
+      koreaScore: 0,
+      safricaScore: 0,
+      matchTime: "06.25 10:00",
+      lastUpdated: "동기화 대기 중",
+      lastFetchedTime: 0
+    };
+
+    let currentUser = null;
+    let selectedBetMoney = 5000;
+    let pendingPrediction = null;
+    let pendingDeleteId = null;
+    let confirmYesCallback = null;
+
+    // Personnel mapping data
     const teamMembersData = {
       "장기보험지원실장": ["김종곤"],
       "장기영업추진팀장": ["이원민"],
@@ -599,31 +620,237 @@
       "데이터BIZ": ["이해연", "윤성웅", "최윤경", "박지선", "김찬호"]
     };
 
-    // CORE GLOBAL STATE
-    let betsState = [];
-    let liveMatchState = {
-      status: "UPCOMING", // UPCOMING, LIVE, FINISHED
-      koreaScore: 0,
-      safricaScore: 0,
-      matchTime: "06.25 10:00",
-      lastUpdated: null,
-      lastFetchedTime: 0 // Epoch timestamp
-    };
-    
-    let selectedBetMoney = 5000; // Default: 5,000 KRW
-    let shareMergeData = null;
-    let pendingPrediction = null; 
-    let pendingDeleteId = null; // Track record ID awaiting admin delete authorization
+    // Load initial local storage data immediately for faster render
+    function loadFromStorage() {
+      const savedBets = localStorage.getItem('wc_bets_v3');
+      if (savedBets) {
+        betsState = JSON.parse(savedBets);
+      }
+      const savedMatch = localStorage.getItem('wc_match_state_v3');
+      if (savedMatch) {
+        liveMatchState = JSON.parse(savedMatch);
+      }
+    }
+    loadFromStorage();
 
-    // INITIALIZATION ON LOAD
-    window.onload = function() {
-      loadFromStorage();
-      checkShareHash();
-      updateUI();
-      startAutoFetchMonitor();
+    // Firebase Auth State Listener (RULE 3 Priority)
+    const initAuthAndSync = async () => {
+      try {
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+      } catch (err) {
+        console.error("Auth initialization failed:", err);
+      }
     };
 
-    // TAB SELECTION CONTROLLER
+    initAuthAndSync();
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (user) {
+        // Run database sync listeners only after successful authentication (RULE 3 requirement)
+        setupRealtimeDBSync();
+        startAutoFetchMonitor();
+      } else {
+        updateUI(); // Keep offline rendering active
+      }
+    });
+
+    // 2. REAL-TIME SYNCHRONIZER WITH FIRESTORE (RULE 1, 2)
+    function setupRealtimeDBSync() {
+      // Listener 1: Live match scoreboard
+      const matchDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'matchState', 'live');
+      onSnapshot(matchDocRef, (docSnap) => {
+        if (docSnap.exists()) {
+          liveMatchState = docSnap.data();
+          localStorage.setItem('wc_match_state_v3', JSON.stringify(liveMatchState));
+        }
+        updateUI();
+      }, (error) => {
+        console.error("Match State Sync Error:", error);
+      });
+
+      // Listener 2: Colleagues Predictions List (RULE 2 compliant - No complex queries)
+      const predictionsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'predictions');
+      onSnapshot(predictionsColRef, (snapshot) => {
+        betsState = [];
+        snapshot.forEach((doc) => {
+          betsState.push({ id: doc.id, ...doc.data() });
+        });
+        localStorage.setItem('wc_bets_v3', JSON.stringify(betsState));
+        updateUI();
+      }, (error) => {
+        console.error("Predictions Sync Error:", error);
+      });
+    }
+
+    // UI RENDERING ENGINE (Equipped with strict null/undefined checks)
+    function updateUI() {
+      document.getElementById('live-score-kor').textContent = liveMatchState.koreaScore;
+      document.getElementById('live-score-saf').textContent = liveMatchState.safricaScore;
+      
+      const isUpcoming = liveMatchState.status === 'UPCOMING';
+      document.getElementById('live-match-time').textContent = isUpcoming ? "06.25 10:00" : (liveMatchState.matchTime || "06.25 10:00");
+      document.getElementById('last-updated-time').textContent = `최종 동기화: ${liveMatchState.lastUpdated || '대기 중'}`;
+
+      const matchBadge = document.getElementById('match-badge');
+      if (liveMatchState.status === 'LIVE') {
+        matchBadge.className = "px-3 py-0.5 rounded-full text-[8.5px] xs:text-[9.5px] font-black tracking-wide bg-red-500 text-white animate-pulse";
+        matchBadge.textContent = "LIVE";
+      } else if (liveMatchState.status === 'FINISHED') {
+        matchBadge.className = "px-3 py-0.5 rounded-full text-[8.5px] xs:text-[9.5px] font-black tracking-wide bg-slate-600 text-slate-100";
+        matchBadge.textContent = "종료";
+      } else {
+        matchBadge.className = "px-3 py-0.5 rounded-full text-[8.5px] xs:text-[9.5px] font-black tracking-wide bg-[#00e699] text-[#002fbe]";
+        matchBadge.textContent = "경기전";
+      }
+
+      // Calculate aggregated metrics safely
+      const validBets = betsState.filter(Boolean);
+      const totalParticipants = validBets.length;
+      let totalPot = 0;
+      validBets.forEach(b => {
+        totalPot += (b.money || 0);
+      });
+
+      document.getElementById('stat-participants').textContent = totalParticipants + "명";
+      document.getElementById('stat-total-pot').textContent = totalPot.toLocaleString('ko-KR') + "원";
+
+      // Dynamically Render Prediction List items
+      const container = document.getElementById('bets-list-container');
+      container.innerHTML = "";
+
+      if (totalParticipants === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 bg-slate-50 border border-dashed border-slate-200 rounded-2xl text-slate-400 text-xs font-sans font-medium">
+            <p>아직 등록된 팀원이 없습니다.</p>
+          </div>
+        `;
+        document.getElementById('analytics-card').classList.add('hidden');
+        return;
+      }
+
+      const paidExactWinners = validBets.filter(b => b.kor === liveMatchState.koreaScore && b.saf === liveMatchState.safricaScore && b.money > 0);
+      const isWinnerExisted = paidExactWinners.length > 0;
+      const payoutPerWinner = isWinnerExisted ? Math.floor(totalPot / paidExactWinners.length) : 0;
+
+      validBets.forEach(bet => {
+        const isExactMatch = bet.kor === liveMatchState.koreaScore && bet.saf === liveMatchState.safricaScore;
+        const totalGoalsPredicted = bet.kor + bet.saf;
+        const liveTotalGoals = liveMatchState.koreaScore + liveMatchState.safricaScore;
+        const isNearMatch = !isExactMatch && Math.abs(totalGoalsPredicted - liveTotalGoals) <= 1;
+
+        let borderStyle = "border-slate-100 bg-white";
+        let badgeHtml = "";
+
+        if (isUpcoming) {
+          badgeHtml = `
+            <span class="px-2 py-0.5 rounded-full text-[9px] font-medium bg-slate-100 text-slate-500 border border-slate-200">
+              대기 중 ⏳
+            </span>
+          `;
+        } else if (isExactMatch) {
+          borderStyle = "border-amber-300 bg-amber-50/20";
+          badgeHtml = `
+            <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-amber-100 text-amber-700 border border-amber-200 flex items-center space-x-1">
+              <i class="fa-solid fa-crown text-[8px] animate-bounce"></i>
+              <span>정확히 일치! 🎯</span>
+            </span>
+          `;
+        } else if (isNearMatch) {
+          borderStyle = "border-slate-200 bg-slate-50/20";
+          badgeHtml = `
+            <span class="px-2 py-0.5 rounded-full text-[9px] font-medium bg-blue-50 text-blue-600 border border-blue-100">
+              득점 근접 ⚽
+            </span>
+          `;
+        } else {
+          borderStyle = "border-slate-100 bg-white/60";
+          badgeHtml = `
+            <span class="px-2 py-0.5 rounded-full text-[9px] font-medium bg-slate-100 text-slate-400 border border-slate-200">
+              낙첨 ❌
+            </span>
+          `;
+        }
+
+        let payoutText = "";
+        if (!isUpcoming && isExactMatch) {
+          if (bet.money > 0) {
+            payoutText = `<span class="text-[10px] font-extrabold text-amber-600 block">예상 정산금: ${payoutPerWinner.toLocaleString('ko-KR')}원</span>`;
+          } else {
+            payoutText = `<span class="text-[10px] font-medium text-slate-400 block">정산제외(무료)</span>`;
+          }
+        }
+
+        let mappedPartTitle = bet.part;
+        if (teamMembersData[bet.part]) {
+          if (bet.part !== "장기영업추진팀장" && bet.part !== "장기보험지원실장") {
+            mappedPartTitle = bet.part + "파트";
+          }
+        }
+
+        const isCoffeePaid = (bet.money || 0) > 0;
+        const displayNameString = bet.name;
+        const feeStatusText = isCoffeePaid 
+          ? `<span class="text-emerald-600 font-bold flex items-center space-x-0.5"><span>커피 지원금 동참</span></span>`
+          : `<span class="text-slate-400">단순 예측 참여</span>`;
+
+        const card = document.createElement('div');
+        card.className = `flex justify-between items-center p-3 rounded-2xl border ${borderStyle} shadow-sm transition-all`;
+        card.innerHTML = `
+          <div class="flex items-center space-x-3">
+            <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-black text-slate-600 text-xs select-none">
+              ${bet.name.charAt(0)}
+            </div>
+            <div>
+              <div class="flex items-center space-x-1.5">
+                <h4 class="text-xs font-bold text-slate-800">${displayNameString} <span class="text-[9px] text-slate-400 font-normal">(${mappedPartTitle})</span></h4>
+                ${badgeHtml}
+              </div>
+              <p class="text-[10px] text-slate-500">${feeStatusText}</p>
+            </div>
+          </div>
+
+          <div class="flex items-center space-x-3">
+            <div class="text-right">
+              <p class="text-sm font-black font-mono tracking-wider ${!isUpcoming && isExactMatch ? 'text-amber-600' : 'text-slate-700'}">${bet.kor} <span class="text-[10px] font-normal text-slate-300">:</span> ${bet.saf}</p>
+              ${payoutText}
+            </div>
+            <button onclick="deleteBet('${bet.name}')" class="w-7 h-7 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-400 hover:text-red-500 hover:bg-red-50 active:scale-95 transition-all">
+              <i class="fa-solid fa-xmark text-xs"></i>
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      // Update Analytics Bar charts safely
+      document.getElementById('analytics-card').classList.remove('hidden');
+      let korWins = 0, ties = 0, safWins = 0;
+      validBets.forEach(bet => {
+        if (bet.kor > bet.saf) korWins++;
+        else if (bet.kor === bet.saf) ties++;
+        else safWins++;
+      });
+
+      const korPct = Math.round((korWins / totalParticipants) * 100) || 0;
+      const tiePct = Math.round((ties / totalParticipants) * 100) || 0;
+      const safPct = Math.round((safWins / totalParticipants) * 100) || 0;
+
+      document.getElementById('chart-kor-pct').textContent = korPct + "%";
+      document.getElementById('chart-kor-bar').style.width = korPct + "%";
+
+      document.getElementById('chart-tie-pct').textContent = tiePct + "%";
+      document.getElementById('chart-tie-bar').style.width = tiePct + "%";
+
+      document.getElementById('chart-saf-pct').textContent = safPct + "%";
+      document.getElementById('chart-saf-bar').style.width = safPct + "%";
+    }
+
+    // FRONTEND INTERACTION UTILITIES & SYSTEM BRIDGING
     function switchMainTab(tab) {
       const tabRegBtn = document.getElementById('main-tab-register');
       const tabStatBtn = document.getElementById('main-tab-status');
@@ -643,7 +870,6 @@
       }
     }
 
-    // DYNAMICALLY POPULATE NAME OPTIONS BASED ON DEPT/PART SELECT
     function populateNames() {
       const partSelect = document.getElementById('select-part');
       const nameSelect = document.getElementById('select-name');
@@ -661,76 +887,6 @@
       } else {
         nameSelect.innerHTML = '<option value="">-- 소속 우선 --</option>';
       }
-    }
-
-    // STORAGE HANDLERS
-    function saveToStorage() {
-      localStorage.setItem('wc_bets_v3', JSON.stringify(betsState));
-      localStorage.setItem('wc_match_state_v3', JSON.stringify(liveMatchState));
-    }
-
-    function loadFromStorage() {
-      const savedBets = localStorage.getItem('wc_bets_v3');
-      if (savedBets) {
-        betsState = JSON.parse(savedBets);
-      }
-      
-      const savedMatch = localStorage.getItem('wc_match_state_v3');
-      if (savedMatch) {
-        liveMatchState = JSON.parse(savedMatch);
-      } else {
-        liveMatchState = {
-          status: "UPCOMING",
-          koreaScore: 0,
-          safricaScore: 0,
-          matchTime: "06.25 10:00",
-          lastUpdated: "동기화 대기 중",
-          lastFetchedTime: 0
-        };
-      }
-    }
-
-    function checkShareHash() {
-      const hash = window.location.hash;
-      if (hash && hash.startsWith('#data=')) {
-        try {
-          const encodedData = hash.substring(6);
-          const decodedString = decodeURIComponent(atob(encodedData));
-          const parsed = JSON.parse(decodedString);
-          if (parsed && Array.isArray(parsed.bets)) {
-            shareMergeData = parsed.bets;
-            document.getElementById('merge-modal').classList.remove('hidden');
-          }
-        } catch (e) {
-          showToast("공유 링크 파싱 중 오류가 발생했습니다.");
-        }
-        window.history.replaceState("", document.title, window.location.pathname + window.location.search);
-      }
-    }
-
-    function resolveMerge(action) {
-      document.getElementById('merge-modal').classList.add('hidden');
-      if (!shareMergeData) return;
-
-      if (action === 'overwrite') {
-        betsState = [...shareMergeData];
-        saveToStorage();
-        updateUI();
-        showToast("공유된 예측 목록으로 새롭게 덮어썼습니다! 📁");
-      } else if (action === 'merge') {
-        shareMergeData.forEach(newBet => {
-          const existsIdx = betsState.findIndex(b => b.name === newBet.name);
-          if (existsIdx > -1) {
-            betsState[existsIdx] = newBet; 
-          } else {
-            betsState.push(newBet);
-          }
-        });
-        saveToStorage();
-        updateUI();
-        showToast("동료들의 예측 목록이 추가로 병합되었습니다! 🔗");
-      }
-      shareMergeData = null;
     }
 
     function adjustCount(team, val) {
@@ -758,6 +914,7 @@
       }
     }
 
+    // FORM SUBMISSION GUARD: Blocks duplicates
     function handleFormSubmit(e) {
       e.preventDefault();
       const partSelect = document.getElementById('select-part');
@@ -770,6 +927,18 @@
 
       if (!part || !name) {
         showToast("소속 파트와 참여자 이름을 선택해 주세요.");
+        return;
+      }
+
+      // Prevent duplicate entries from the same user safely (handling potential null items)
+      const alreadySubmitted = betsState.some(bet => bet && bet.name === name);
+      if (alreadySubmitted) {
+        openConfirmModal(
+          "이미 제출된 팀원입니다",
+          `"${name}" 님은 이미 예측 등록을 완료하셨습니다.\n\n최종 제출 이후에는 점수 변경이나 재등록이 불가합니다.\n수정 혹은 취소가 필요하신 경우 전인화 사원에게 문의해 주세요.`,
+          null,
+          true // Read-only style showing only one confirmation button
+        );
         return;
       }
 
@@ -813,33 +982,71 @@
       copyToClipboard(accountText);
     }
 
-    function commitFinalBet() {
-      if (!pendingPrediction) return;
+    // CLOUD WRITE / LOCAL STORAGE HYBRID PREDICTOR (Double click race condition fixed)
+    async function commitFinalBet() {
+      const prediction = pendingPrediction;
+      if (!prediction) return;
 
-      const existsIdx = betsState.findIndex(b => b.name === pendingPrediction.name);
+      // Instantly clear globally pending state and close modal to prevent double-click race conditions
+      pendingPrediction = null;
+      closePaymentModal();
+
+      // Ensure we are authenticated before executing Firestore operations
+      if (currentUser && db && db.type !== "dummy") {
+        try {
+          // Strictly binding document ID to target participant's name to avoid duplicates (RULE 1 Path structure)
+          const betDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'predictions', prediction.name);
+          await setDoc(betDocRef, {
+            name: prediction.name,
+            part: prediction.part,
+            kor: prediction.kor,
+            saf: prediction.saf,
+            money: prediction.money,
+            timestamp: Date.now()
+          });
+
+          showToast(`${prediction.name}님의 예측이 실시간 동기화되었습니다! ☕`);
+        } catch (err) {
+          console.error("Firestore Save Error, falling back to LocalStorage:", err);
+          saveToLocalStorageFallback(prediction);
+        }
+      } else {
+        // Fallback to local storage immediately if offline or auth fails
+        saveToLocalStorageFallback(prediction);
+      }
+
+      // Reset form options
+      const partSelect = document.getElementById('select-part');
+      if (partSelect) partSelect.value = "";
+      const nameSelect = document.getElementById('select-name');
+      if (nameSelect) nameSelect.innerHTML = '<option value="">-- 소속 우선 --</option>';
+
+      document.getElementById('form-score-kor').textContent = "0";
+      document.getElementById('form-score-saf').textContent = "0";
+      selectMoneyOption(5000);
+
+      switchMainTab('status');
+    }
+
+    // Save fallback handler for Local Storage mode
+    function saveToLocalStorageFallback(prediction) {
+      if (!prediction) return;
+      const existsIdx = betsState.findIndex(b => b && b.name === prediction.name);
       const newBet = {
         id: existsIdx > -1 ? betsState[existsIdx].id : Date.now(),
-        ...pendingPrediction
+        ...prediction
       };
 
       if (existsIdx > -1) {
         betsState[existsIdx] = newBet;
-        showToast(`${pendingPrediction.name}님의 예측이 수정되었습니다.`);
+        showToast(`${prediction.name}님의 예측이 수정 및 기기 저장되었습니다.`);
       } else {
         betsState.push(newBet);
-        showToast(`${pendingPrediction.name}님의 예측이 제출되었습니다!`);
+        showToast(`${prediction.name}님의 예측이 제출 및 기기 저장되었습니다! ⚽`);
       }
 
-      document.getElementById('select-part').value = "";
-      document.getElementById('select-name').innerHTML = '<option value="">-- 소속 우선 --</option>';
-      document.getElementById('form-score-kor').textContent = "0";
-      document.getElementById('form-score-saf').textContent = "0";
-      selectMoneyOption(5000); 
-
-      saveToStorage();
+      localStorage.setItem('wc_bets_v3', JSON.stringify(betsState));
       updateUI();
-      switchMainTab('status');
-      closePaymentModal();
     }
 
     function deleteBet(id) {
@@ -854,19 +1061,35 @@
       pendingDeleteId = null;
     }
 
-    function submitAdminDeletePin() {
+    // CLOUD WRITE: REMOVE RECORD (With Local Storage Fallback support)
+    async function submitAdminDeletePin() {
       const pinValue = document.getElementById('input-delete-pin').value;
       if (pinValue === "3231") {
         if (pendingDeleteId) {
-          betsState = betsState.filter(b => b.id !== pendingDeleteId);
-          saveToStorage();
-          updateUI();
-          showToast("예측 기록이 취소 및 삭제되었습니다.");
+          if (currentUser && db && db.type !== "dummy") {
+            try {
+              const betDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'predictions', pendingDeleteId);
+              await deleteDoc(betDocRef);
+              showToast("성공적으로 예측을 제거했습니다. 🗑️");
+            } catch (err) {
+              console.error("Firestore Delete Error, falling back to Local Storage:", err);
+              localDeleteFallback(pendingDeleteId);
+            }
+          } else {
+            localDeleteFallback(pendingDeleteId);
+          }
         }
         closeAdminDeleteModal();
       } else {
         showToast("비밀번호가 올바르지 않습니다. (인증 실패) 🔒");
       }
+    }
+
+    function localDeleteFallback(id) {
+      betsState = betsState.filter(b => b && b.name !== id && b.id !== id);
+      localStorage.setItem('wc_bets_v3', JSON.stringify(betsState));
+      updateUI();
+      showToast("예측 기록이 취소 및 삭제되었습니다. (기기 저장)");
     }
 
     function openGlobalModal() {
@@ -897,194 +1120,6 @@
       }
     }
 
-    function updateUI() {
-      // Update Match Score Header Card
-      document.getElementById('live-score-kor').textContent = liveMatchState.koreaScore;
-      document.getElementById('live-score-saf').textContent = liveMatchState.safricaScore;
-      
-      const isUpcoming = liveMatchState.status === 'UPCOMING';
-
-      if (isUpcoming) {
-        document.getElementById('live-match-time').textContent = "06.25 10:00";
-      } else {
-        document.getElementById('live-match-time').textContent = liveMatchState.matchTime;
-      }
-      
-      document.getElementById('last-updated-time').textContent = `최종 동기화: ${liveMatchState.lastUpdated || '대기 중'}`;
-
-      const matchBadge = document.getElementById('match-badge');
-      if (liveMatchState.status === 'LIVE') {
-        matchBadge.className = "px-3 py-0.5 rounded-full text-[8.5px] xs:text-[9.5px] font-black tracking-wide bg-red-500 text-white animate-pulse";
-        matchBadge.textContent = "LIVE";
-      } else if (liveMatchState.status === 'FINISHED') {
-        matchBadge.className = "px-3 py-0.5 rounded-full text-[8.5px] xs:text-[9.5px] font-black tracking-wide bg-slate-600 text-slate-100";
-        matchBadge.textContent = "종료";
-      } else {
-        matchBadge.className = "px-3 py-0.5 rounded-full text-[8.5px] xs:text-[9.5px] font-black tracking-wide bg-[#00e699] text-[#002fbe]";
-        matchBadge.textContent = "경기전";
-      }
-
-      // Calculate totals
-      const totalParticipants = betsState.length;
-      let totalPot = 0;
-      betsState.forEach(b => {
-        totalPot += b.money;
-      });
-
-      document.getElementById('stat-participants').textContent = totalParticipants + "명";
-      document.getElementById('stat-total-pot').textContent = totalPot.toLocaleString('ko-KR') + "원";
-
-      // Render Predicting Team Lists
-      const container = document.getElementById('bets-list-container');
-      container.innerHTML = "";
-
-      if (betsState.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-8 bg-slate-50 border border-dashed border-slate-200 rounded-2xl text-slate-400 text-xs">
-            <p>아직 등록된 팀원이 없습니다.</p>
-          </div>
-        `;
-        document.getElementById('analytics-card').classList.add('hidden');
-        return;
-      }
-
-      const paidExactWinners = betsState.filter(b => b.kor === liveMatchState.koreaScore && b.saf === liveMatchState.safricaScore && b.money > 0);
-      const isWinnerExisted = paidExactWinners.length > 0;
-      const payoutPerWinner = isWinnerExisted ? Math.floor(totalPot / paidExactWinners.length) : 0;
-
-      // Render flat list
-      betsState.forEach(bet => {
-        const isExactMatch = bet.kor === liveMatchState.koreaScore && bet.saf === liveMatchState.safricaScore;
-        const totalGoalsPredicted = bet.kor + bet.saf;
-        const liveTotalGoals = liveMatchState.koreaScore + liveMatchState.safricaScore;
-        const isNearMatch = !isExactMatch && Math.abs(totalGoalsPredicted - liveTotalGoals) <= 1;
-
-        let borderStyle = "border-slate-100 bg-white";
-        let badgeHtml = "";
-
-        // If game is UPCOMING, show pending / queue status instead of "Failed ❌"
-        if (isUpcoming) {
-          badgeHtml = `
-            <span class="px-2 py-0.5 rounded-full text-[9px] font-medium bg-slate-100 text-slate-500 border border-slate-200">
-              대기 중 ⏳
-            </span>
-          `;
-        } else if (isExactMatch) {
-          borderStyle = "border-amber-300 bg-amber-50/20";
-          badgeHtml = `
-            <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-amber-100 text-amber-700 border border-amber-200 flex items-center space-x-1">
-              <i class="fa-solid fa-crown text-[8px] animate-bounce"></i>
-              <span>정확히 일치! 🎯</span>
-            </span>
-          `;
-        } else if (isNearMatch) {
-          borderStyle = "border-slate-200 bg-slate-50/20";
-          badgeHtml = `
-            <span class="px-2 py-0.5 rounded-full text-[9px] font-medium bg-blue-50 text-blue-600 border border-blue-100">
-              득점 근접 ⚽
-            </span>
-          `;
-        } else {
-          borderStyle = "border-slate-100 bg-white/60";
-          badgeHtml = `
-            <span class="px-2 py-0.5 rounded-full text-[9px] font-medium bg-slate-100 text-slate-400 border border-slate-200">
-              낙첨 ❌
-            </span>
-          `;
-        }
-
-        // Display Expected payout text if exactly correct and did pay
-        let payoutText = "";
-        if (!isUpcoming && isExactMatch) {
-          if (bet.money > 0) {
-            payoutText = `<span class="text-[10px] font-extrabold text-amber-600 block">예상 정산금: ${payoutPerWinner.toLocaleString('ko-KR')}원</span>`;
-          } else {
-            payoutText = `<span class="text-[10px] font-medium text-slate-400 block">정산제외(무료)</span>`;
-          }
-        }
-
-        let mappedPartTitle = bet.part;
-        if (teamMembersData[bet.part]) {
-          if (bet.part !== "장기영업추진팀장" && bet.part !== "장기보험지원실장") {
-            mappedPartTitle = bet.part + "파트";
-          }
-        }
-
-        const isCoffeePaid = bet.money > 0;
-        const displayNameString = isCoffeePaid ? `${bet.name} ☕` : bet.name;
-        const feeStatusText = isCoffeePaid 
-          ? `<span class="text-emerald-600 font-bold flex items-center space-x-0.5"><span>커피 지원금 동참</span></span>`
-          : `<span class="text-slate-400">단순 예측 참여</span>`;
-
-        const card = document.createElement('div');
-        card.className = `flex justify-between items-center p-3 rounded-2xl border ${borderStyle} shadow-sm transition-all`;
-        card.innerHTML = `
-          <div class="flex items-center space-x-3">
-            <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-black text-slate-600 text-xs select-none">
-              ${bet.name.charAt(0)}
-            </div>
-            <div>
-              <div class="flex items-center space-x-1.5">
-                <h4 class="text-xs font-bold text-slate-800">${displayNameString} <span class="text-[9px] text-slate-400 font-normal">(${mappedPartTitle})</span></h4>
-                ${badgeHtml}
-              </div>
-              <p class="text-[10px] text-slate-500">${feeStatusText}</p>
-            </div>
-          </div>
-
-          <div class="flex items-center space-x-3">
-            <div class="text-right">
-              <p class="text-sm font-black font-mono tracking-wider ${!isUpcoming && isExactMatch ? 'text-amber-600' : 'text-slate-700'}">${bet.kor} <span class="text-[10px] font-normal text-slate-300">:</span> ${bet.saf}</p>
-              ${payoutText}
-            </div>
-            <button onclick="deleteBet(${bet.id})" class="w-7 h-7 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-400 hover:text-red-500 hover:bg-red-50 active:scale-95 transition-all">
-              <i class="fa-solid fa-xmark text-xs"></i>
-            </button>
-          </div>
-        `;
-        container.appendChild(card);
-      });
-
-      // Update Analytics
-      document.getElementById('analytics-card').classList.remove('hidden');
-      let korWins = 0, ties = 0, safWins = 0;
-      betsState.forEach(bet => {
-        if (bet.kor > bet.saf) korWins++;
-        else if (bet.kor === bet.saf) ties++;
-        else safWins++;
-      });
-
-      const korPct = Math.round((korWins / totalParticipants) * 100) || 0;
-      const tiePct = Math.round((ties / totalParticipants) * 100) || 0;
-      const safPct = Math.round((safWins / totalParticipants) * 100) || 0;
-
-      document.getElementById('chart-kor-pct').textContent = korPct + "%";
-      document.getElementById('chart-kor-bar').style.width = korPct + "%";
-
-      document.getElementById('chart-tie-pct').textContent = tiePct + "%";
-      document.getElementById('chart-tie-bar').style.width = tiePct + "%";
-
-      document.getElementById('chart-saf-pct').textContent = safPct + "%";
-      document.getElementById('chart-saf-bar').style.width = safPct + "%";
-    }
-
-    function startAutoFetchMonitor() {
-      checkAndAutoFetch();
-      setInterval(checkAndAutoFetch, 30000);
-    }
-
-    async function checkAndAutoFetch() {
-      const nowEpoch = Date.now();
-      const thresholdEpoch = new Date("2026-06-25T09:30:00+09:00").getTime();
-      
-      let expiryInterval = nowEpoch < thresholdEpoch ? (60 * 60 * 1000) : (5 * 60 * 1000);
-      const timeSinceLastFetch = nowEpoch - liveMatchState.lastFetchedTime;
-
-      if (timeSinceLastFetch >= expiryInterval || !liveMatchState.lastFetchedTime) {
-        await executeBackgroundFetch();
-      }
-    }
-
     function openAdminPinModal() {
       document.getElementById('admin-pin-modal').classList.remove('hidden');
       document.getElementById('input-admin-pin').value = "";
@@ -1109,6 +1144,78 @@
       await executeBackgroundFetch(true);
     }
 
+    function toggleManualScores() {
+      const panel = document.getElementById('manual-score-panel');
+      if (panel) {
+        panel.classList.toggle('hidden');
+        document.getElementById('input-manual-kor').value = liveMatchState.koreaScore;
+        document.getElementById('input-manual-saf').value = liveMatchState.safricaScore;
+        document.getElementById('select-manual-status').value = liveMatchState.status;
+      }
+    }
+
+    // CLOUD WRITE: MANUAL SCORES (With Local Fallback)
+    async function applyManualScore() {
+      const kor = parseInt(document.getElementById('input-manual-kor').value) || 0;
+      const saf = parseInt(document.getElementById('input-manual-saf').value) || 0;
+      const status = document.getElementById('select-manual-status').value;
+
+      let matchTimeText = "06.25 10:00";
+      if (status === 'LIVE') {
+        matchTimeText = "경기 진행 중";
+      } else if (status === 'FINISHED') {
+        matchTimeText = "최종 종료";
+      }
+
+      const newState = {
+        status: status,
+        koreaScore: kor,
+        safricaScore: saf,
+        matchTime: matchTimeText,
+        lastFetchedTime: Date.now(),
+        lastUpdated: new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) + " (수동 제어)"
+      };
+
+      if (currentUser && db && db.type !== "dummy") {
+        try {
+          const matchDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'matchState', 'live');
+          await setDoc(matchDocRef, newState);
+          showToast("수동 변경 값이 전 서버에 실시간으로 반영되었습니다! 📡");
+        } catch (err) {
+          console.error("Firestore score update error, saving locally:", err);
+          applyLocalScoreFallback(newState);
+        }
+      } else {
+        applyLocalScoreFallback(newState);
+      }
+      document.getElementById('manual-score-panel').classList.add('hidden');
+    }
+
+    function applyLocalScoreFallback(newState) {
+      liveMatchState = newState;
+      localStorage.setItem('wc_match_state_v3', JSON.stringify(liveMatchState));
+      updateUI();
+      showToast("수동 변경 값이 기기에 반영되었습니다! (오프라인 모드)");
+    }
+
+    // AI AUTO BACKGROUND FETCH ENGINE
+    function startAutoFetchMonitor() {
+      checkAndAutoFetch();
+      setInterval(checkAndAutoFetch, 30000);
+    }
+
+    async function checkAndAutoFetch() {
+      const nowEpoch = Date.now();
+      const thresholdEpoch = new Date("2026-06-25T09:30:00+09:00").getTime();
+      
+      let expiryInterval = nowEpoch < thresholdEpoch ? (60 * 60 * 1000) : (5 * 60 * 1000);
+      const timeSinceLastFetch = nowEpoch - (liveMatchState.lastFetchedTime || 0);
+
+      if (timeSinceLastFetch >= expiryInterval || !liveMatchState.lastFetchedTime) {
+        await executeBackgroundFetch();
+      }
+    }
+
     async function executeBackgroundFetch(isManualTrigger = false) {
       if (isManualTrigger) {
         document.getElementById('ai-loading-overlay').classList.remove('hidden');
@@ -1117,22 +1224,18 @@
       try {
         const result = await fetchLiveScoreFromGemini();
         
-        if (result) {
-          liveMatchState.koreaScore = result.koreaScore ?? 0;
-          liveMatchState.safricaScore = result.safricaScore ?? 0;
-          liveMatchState.status = result.status || "UPCOMING";
+        if (result && currentUser && db && db.type !== "dummy") {
+          const matchTimeText = result.status === 'UPCOMING' ? "06.25 10:00" : (result.matchTime || "06.25 10:00");
           
-          if (result.status === 'UPCOMING') {
-            liveMatchState.matchTime = "06.25 10:00";
-          } else {
-            liveMatchState.matchTime = result.matchTime || "06.25 10:00";
-          }
-          
-          liveMatchState.lastFetchedTime = Date.now();
-          liveMatchState.lastUpdated = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) + " (AI 동기화)";
-
-          saveToStorage();
-          updateUI();
+          const matchDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'matchState', 'live');
+          await setDoc(matchDocRef, {
+            status: result.status || "UPCOMING",
+            koreaScore: result.koreaScore ?? 0,
+            safricaScore: result.safricaScore ?? 0,
+            matchTime: matchTimeText,
+            lastFetchedTime: Date.now(),
+            lastUpdated: new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) + " (AI 동기화)"
+          });
           
           if (isManualTrigger) {
             showToast(`실시간 점수 동기화 성공! (${result.koreaScore}:${result.safricaScore})`);
@@ -1141,7 +1244,7 @@
       } catch (error) {
         console.error("AI Auto Fetch Error:", error);
         if (isManualTrigger) {
-          showToast("일시적으로 AI 스코어를 가져오지 못했습니다. 수동 모드를 이용하세요.");
+          showToast("AI 스코어를 가져오는 도중 에러가 발생했습니다.");
         }
       } finally {
         if (isManualTrigger) {
@@ -1151,7 +1254,7 @@
     }
 
     async function fetchLiveScoreFromGemini() {
-      const apiKey = ""; // runtime environment injects this
+      const apiKey = ""; // Runtime environment injects this
       const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
       
       const promptText = `Please search the web for the real-time live score of the 2026 FIFA World Cup match between South Korea (Republic of Korea) and South Africa, played on June 25, 2026. Return the current status (UPCOMING, LIVE, or FINISHED), South Korea's goals, and South Africa's goals. If the game hasn't started yet relative to the current live moment, return scores as 0-0 and status as UPCOMING.`;
@@ -1201,80 +1304,14 @@
       }
     }
 
-    function toggleManualScores() {
-      const panel = document.getElementById('manual-score-panel');
-      panel.classList.toggle('hidden');
-      
-      document.getElementById('input-manual-kor').value = liveMatchState.koreaScore;
-      document.getElementById('input-manual-saf').value = liveMatchState.safricaScore;
-      document.getElementById('select-manual-status').value = liveMatchState.status;
-    }
-
-    function applyManualScore() {
-      const kor = parseInt(document.getElementById('input-manual-kor').value) || 0;
-      const saf = parseInt(document.getElementById('input-manual-saf').value) || 0;
-      const status = document.getElementById('select-manual-status').value;
-
-      liveMatchState.koreaScore = kor;
-      liveMatchState.safricaScore = saf;
-      liveMatchState.status = status;
-      liveMatchState.lastFetchedTime = Date.now(); 
-      liveMatchState.lastUpdated = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) + " (수동)";
-      
-      if (status === 'LIVE') {
-        liveMatchState.matchTime = "경기 진행 중";
-      } else if (status === 'FINISHED') {
-        liveMatchState.matchTime = "최종 종료";
-      } else {
-        liveMatchState.matchTime = "06.25 10:00";
-      }
-
-      saveToStorage();
-      updateUI();
-      document.getElementById('manual-score-panel').classList.add('hidden');
-      showToast("수동 스코어가 경기판에 정상 반영되었습니다!");
-    }
-
-    function copyToClipboard(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast("클립보드에 성공적으로 복사되었습니다! 📋");
-        }).catch(err => {
-          fallbackCopyToClipboard(text);
-        });
-      } else {
-        fallbackCopyToClipboard(text);
-      }
-    }
-
-    function fallbackCopyToClipboard(text) {
-      const textArea = document.createElement("textarea");
-      textArea.value = text;
-      textArea.style.position = "fixed"; 
-      document.body.appendChild(textArea);
-      textArea.focus();
-      textArea.select();
-      try {
-        const successful = document.execCommand('copy');
-        if (successful) {
-          showToast("클립보드에 성공적으로 복사되었습니다! 📋");
-        } else {
-          showToast("복사에 실패했습니다. 직접 복사해 주세요.");
-        }
-      } catch (err) {
-        showToast("브라우저 환경 제한으로 복사에 실패했습니다.");
-      }
-      document.body.removeChild(textArea);
-    }
-
-    let confirmYesCallback = null;
-
     function openConfirmModal(title, description, onYes, readOnly = false) {
       const modal = document.getElementById('confirm-modal');
       const titleEl = document.getElementById('confirm-title');
       const descEl = document.getElementById('confirm-description');
       const btnYes = document.getElementById('confirm-btn-yes');
       const btnNo = document.getElementById('confirm-btn-no');
+
+      if (!modal || !titleEl || !descEl || !btnYes || !btnNo) return;
 
       titleEl.textContent = title;
       descEl.textContent = description;
@@ -1295,17 +1332,12 @@
       modal.classList.remove('hidden');
     }
 
-    document.getElementById('confirm-btn-yes').addEventListener('click', () => {
-      if (confirmYesCallback) confirmYesCallback();
-    });
-    document.getElementById('confirm-btn-no').addEventListener('click', () => {
-      document.getElementById('confirm-modal').classList.add('hidden');
-    });
-
+    // Toast popup handler
     let toastTimeout = null;
     function showToast(message) {
       const toast = document.getElementById('toast');
       const text = document.getElementById('toast-message');
+      if (!toast || !text) return;
 
       text.textContent = message;
       toast.classList.remove('opacity-0', 'translate-y-4');
@@ -1317,6 +1349,41 @@
         toast.classList.add('opacity-0', 'translate-y-4');
       }, 3000);
     }
+
+    // Set up click event listeners inside module script
+    document.getElementById('confirm-btn-yes').addEventListener('click', () => {
+      if (confirmYesCallback) confirmYesCallback();
+    });
+    document.getElementById('confirm-btn-no').addEventListener('click', () => {
+      const modal = document.getElementById('confirm-modal');
+      if (modal) modal.classList.add('hidden');
+    });
+
+    // Explicit binding of module variables to Window scope for inline HTML triggers
+    window.switchMainTab = switchMainTab;
+    window.populateNames = populateNames;
+    window.adjustCount = adjustCount;
+    window.selectMoneyOption = selectMoneyOption;
+    window.handleFormSubmit = handleFormSubmit;
+    window.openPaymentModal = openPaymentModal;
+    window.closePaymentModal = closePaymentModal;
+    window.copyAccountToClipboard = copyAccountToClipboard;
+    window.commitFinalBet = commitFinalBet;
+    window.deleteBet = deleteBet;
+    window.closeAdminDeleteModal = closeAdminDeleteModal;
+    window.submitAdminDeletePin = submitAdminDeletePin;
+    window.openGlobalModal = openGlobalModal;
+    window.closeGlobalModal = closeGlobalModal;
+    window.openAdminWrenchPinModal = openAdminWrenchPinModal;
+    window.closeAdminWrenchModal = closeAdminWrenchModal;
+    window.submitAdminWrenchPin = submitAdminWrenchPin;
+    window.openAdminPinModal = openAdminPinModal;
+    window.closeAdminPinModal = closeAdminPinModal;
+    window.submitAdminPin = submitAdminPin;
+    window.applyManualScore = applyManualScore;
+    window.toggleManualScores = toggleManualScores;
+    window.openConfirmModal = openConfirmModal;
+    window.showToast = showToast;
   </script>
 </body>
 </html>
