@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>장기영업추진팀 2026 월드컵 예측소</title>
+  
+  <!-- Tailwind CSS & FontAwesome Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Web Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Sans+KR:wght@100..900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Noto Sans KR', 'Montserrat', 'sans-serif'],
+            mono: ['Montserrat', 'monospace'],
+          },
+          colors: {
+            korRed: {
+              DEFAULT: '#C91A32',
+              light: '#E2263F',
+              dark: '#9B1123',
+            },
+            safGreen: {
+              DEFAULT: '#007C59',
+              light: '#00966C',
+              dark: '#00593F',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom scrollbar and premium styles */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    body {
+      background-color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+</head>
+<body class="text-slate-800 flex justify-center min-h-screen selection:bg-korRed/20">
+
+  <!-- Mobile Wrapper Container (Premium White Background Theme) -->
+  <div class="w-full max-w-md bg-white min-h-screen flex flex-col justify-between shadow-2xl relative border-x border-slate-200 overflow-y-auto no-scrollbar pb-6">
+    
+    <!-- Top Decorative Reddish Accent -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-80 h-32 bg-gradient-to-b from-korRed/5 to-transparent blur-2xl pointer-events-none"></div>
+
+    <!-- MAIN INTERFACE -->
+    <div class="p-4 space-y-4 flex-1 z-10">
+      
+      <!-- App Header -->
+      <header class="flex justify-between items-center pt-2">
+        <div class="flex items-center space-x-2.5">
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-korRed to-red-500 flex items-center justify-center shadow-md shadow-korRed/15">
+            <i class="fa-solid fa-soccer-ball text-white text-sm animate-spin" style="animation-duration: 15s;"></i>
+          </div>
+          <div>
+            <h1 class="text-[10px] font-extrabold tracking-wider text-slate-400 uppercase">2026 FIFA 월드컵</h1>
+            <p class="text-xs text-slate-800 font-extrabold">장기영업추진팀 월드컵 스코어 예측</p>
+          </div>
+        </div>
+        <!-- Global Predict Button (Earth icon removed as per Request 3) -->
+        <button onclick="openGlobalModal()" class="py-1 px-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold rounded-lg transition-colors flex items-center space-x-1 border border-slate-200 shadow-sm active:scale-95">
+          <span>글로벌 예측</span>
+        </button>
+      </header>
+
+      <!-- Match Score Card: Redesigned based on image_cd077c.png and Request 1, 2 -->
+      <div class="relative bg-[#002fbe] overflow-hidden rounded-[20px] p-4 shadow-xl border border-blue-900/40">
+        
+        <!-- Curved abstract background shapes representing the waves in image_cd077c.png -->
+        <div class="absolute inset-0 bg-gradient-to-r from-[#011fa5] via-[#0038cb] to-[#011470] pointer-events-none"></div>
+        <!-- Light circular highlights mimicking image_cd077c.png waves -->
+        <div class="absolute -right-6 -top-6 w-36 h-36 rounded-full bg-[#0074ff] opacity-40 blur-xl pointer-events-none"></div>
+        <div class="absolute -left-12 -bottom-12 w-48 h-48 rounded-full bg-[#001088] opacity-70 blur-xl pointer-events-none"></div>
+        <div class="absolute right-12 bottom-0 w-24 h-24 rounded-full bg-[#00c8ff] opacity-25 blur-lg pointer-events-none"></div>
+        
+        <!-- Teams Grid: 대한민국 Swapped to LEFT, 남아공 Swapped to RIGHT (Request 1) -->
+        <div class="grid grid-cols-3 items-center pt-1.5 pb-1 relative z-10">
+          <!-- South Korea (Left Team now) -->
+          <div class="flex items-center justify-end space-x-2.5">
+            <div class="text-right">
+              <p class="text-sm font-black text-white tracking-tight">대한민국</p>
+              <p class="text-[9.5px] text-blue-200/60 font-semibold">FIFA 25위</p>
+            </div>
+            <!-- Rectangular crisp flag with White crisp background with zero reddish overlays -->
+            <div class="w-12 h-8 rounded border border-white/25 overflow-hidden bg-white flex-shrink-0 shadow-md">
+              <img src="https://flagcdn.com/w160/kr.png" alt="대한민국 국기" class="w-full h-full object-cover">
+            </div>
+          </div>
+
+          <!-- Score Displayer (Center in image_cd077c.png with Mint Pill) -->
+          <div class="text-center flex flex-col items-center justify-center space-y-1">
+            <!-- Mint Green Pill badge mimicking "경기전" in image_cd077c.png -->
+            <span id="match-badge" class="px-3 py-0.5 rounded-full text-[9.5px] font-black tracking-wide bg-[#00e699] text-[#002fbe] transition-all duration-300">
+              경기전
+            </span>
+            
+            <!-- Live Scores: Swap order to reflect Korea on Left and South Africa on Right -->
+            <div class="flex items-center justify-center space-x-2 mt-0.5">
+              <span id="live-score-kor" class="text-2xl font-black font-mono text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.4)]">0</span>
+              <span class="text-lg font-bold text-blue-200/60">:</span>
+              <span id="live-score-saf" class="text-2xl font-black font-mono text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.4)]">0</span>
+            </div>
+            
+            <!-- Date/Time & Location (Preventing duplicates of '경기 전' as per Request 2) -->
+            <p id="live-match-time" class="text-[9.5px] text-white font-extrabold tracking-tight">06.25 10:00</p>
+            <p class="text-[8px] text-blue-200/75 font-medium">몬테레이 스타디움</p>
+          </div>
+
+          <!-- South Africa (Right Team now) -->
+          <div class="flex items-center justify-start space-x-2.5">
+            <!-- Rectangular crisp flag -->
+            <div class="w-12 h-8 rounded border border-white/25 overflow-hidden bg-slate-100 flex-shrink-0 shadow-md">
+              <img src="https://flagcdn.com/w160/za.png" alt="남아프리카 공화국 국기" class="w-full h-full object-cover">
+            </div>
+            <div class="text-left">
+              <p class="text-sm font-black text-white tracking-tight">남아공</p>
+              <p class="text-[9.5px] text-blue-200/60 font-semibold">FIFA 60위</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sync metadata line: Made highly compact and slimmed down vertically (Request 1) -->
+        <div class="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between text-[10px] text-blue-200/75 px-0.5 relative z-10">
+          <div class="flex items-center space-x-1">
+            <span id="last-updated-time" class="font-medium">최종 동기화: 대기 중</span>
+            <!-- Sync action trigger (Passcode protected) -->
+            <button onclick="openAdminPinModal()" class="w-4.5 h-4.5 rounded bg-blue-950/40 border border-white/10 hover:bg-blue-900/60 flex items-center justify-center text-blue-200 hover:text-white transition-colors active:scale-90" title="동기화하기">
+              <i class="fa-solid fa-rotate text-[8.5px]"></i>
+            </button>
+          </div>
+          <!-- Admin wrench trigger (Passcode protected) -->
+          <button onclick="openAdminWrenchPinModal()" class="text-blue-300/60 hover:text-white flex items-center justify-center p-0.5" title="관리자 수동 점수 제어">
+            <i class="fa-solid fa-wrench text-[9.5px]"></i>
+          </button>
+        </div>
+
+        <!-- Manual Overrides (Hidden by default) -->
+        <div id="manual-score-panel" class="hidden bg-slate-900 p-3.5 rounded-2xl border border-slate-800 mt-3 space-y-3 relative z-10">
+          <p class="text-[11px] font-bold text-red-400 flex items-center space-x-1">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span>(관리자 전용) 경기 정보 수동 강제 변경</span>
+          </p>
+          <div class="grid grid-cols-2 gap-3">
+            <!-- Korea Goal Custom -->
+            <div class="flex items-center justify-between bg-slate-950 p-2 rounded-xl border border-slate-850">
+              <span class="text-[11px] font-bold text-slate-400">대한민국</span>
+              <input id="input-manual-kor" type="number" min="0" value="0" class="w-12 py-1 text-center bg-slate-900 border border-slate-800 rounded-lg font-mono text-xs text-red-400 font-bold focus:outline-none focus:border-red-500">
+            </div>
+            <!-- SA Goal Custom -->
+            <div class="flex items-center justify-between bg-slate-950 p-2 rounded-xl border border-slate-850">
+              <span class="text-[11px] font-bold text-slate-400">남아공</span>
+              <input id="input-manual-saf" type="number" min="0" value="0" class="w-12 py-1 text-center bg-slate-900 border border-slate-800 rounded-lg font-mono text-xs text-emerald-400 font-bold focus:outline-none focus:border-emerald-500">
+            </div>
+          </div>
+          
+          <div class="flex items-center justify-between space-x-2 bg-slate-950 p-2 rounded-xl border border-slate-850">
+            <span class="text-[11px] font-bold text-slate-400">경기 상황</span>
+            <select id="select-manual-status" class="bg-slate-900 border border-slate-800 rounded-lg text-xs text-slate-300 py-1 px-1.5 focus:outline-none">
+              <option value="UPCOMING">경기 전 (10:00 KST)</option>
+              <option value="LIVE">경기 중 (LIVE)</option>
+              <option value="FINISHED">경기 종료 (FINISHED)</option>
+            </select>
+          </div>
+
+          <div class="flex space-x-2 pt-1">
+            <button onclick="applyManualScore()" class="flex-1 py-1.5 bg-red-600 hover:bg-red-500 active:scale-95 text-xs font-bold text-white rounded-xl transition-all">
+              변경값 반영
+            </button>
+            <button onclick="toggleManualScores()" class="py-1.5 px-3 bg-slate-800 text-slate-300 text-xs rounded-xl hover:bg-slate-700">
+              닫기
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-WAY NAVIGATION TAB PANEL -->
+      <div class="flex border border-slate-200/60 text-sm font-bold mt-2 bg-slate-100/80 p-1.5 rounded-2xl">
+        <button id="main-tab-register" onclick="switchMainTab('register')" class="flex-1 py-2.5 text-center rounded-xl bg-white text-slate-800 shadow-sm transition-all flex items-center justify-center space-x-1.5">
+          <i class="fa-solid fa-pen-to-square text-xs"></i>
+          <span>예측 등록</span>
+        </button>
+        <button id="main-tab-status" onclick="switchMainTab('status')" class="flex-1 py-2.5 text-center rounded-xl text-slate-400 hover:text-slate-600 transition-all flex items-center justify-center space-x-1.5">
+          <i class="fa-solid fa-list-check text-xs"></i>
+          <span>예측 현황</span>
+        </button>
+      </div>
+
+      <!-- TAB SECTIONS CONTAINER -->
+      <div id="tab-content-container">
+        
+        <!-- SECTION 1: REGISTER TAB -->
+        <div id="section-register" class="space-y-4">
+          <!-- Betting Form Section -->
+          <div class="bg-slate-50 border border-slate-200/60 p-4 rounded-3xl space-y-4 shadow-sm">
+            <h2 class="text-xs font-black tracking-wide text-slate-500 flex items-center space-x-1.5 uppercase">
+              <i class="fa-regular fa-clipboard text-korRed"></i>
+              <span>나의 예측 등록</span>
+            </h2>
+
+            <form id="form-bet" onsubmit="handleFormSubmit(event)" class="space-y-4">
+              <!-- Department & Bettor Name Select Box -->
+              <div class="grid grid-cols-2 gap-3">
+                <div class="space-y-1">
+                  <label class="text-[11px] font-bold text-slate-500">소속 파트 선택</label>
+                  <select id="select-part" onchange="populateNames()" required class="w-full py-2.5 px-3 bg-white border border-slate-200 rounded-2xl text-xs text-slate-800 focus:outline-none focus:border-korRed focus:ring-1 focus:ring-korRed font-medium">
+                    <option value="">-- 선택 --</option>
+                    <option value="장기보험지원실장">장기보험지원실장</option>
+                    <option value="장기영업추진팀장">장기영업추진팀장</option>
+                    <option value="장기영업전략">장기영업전략파트</option>
+                    <option value="영업제도">영업제도파트</option>
+                    <option value="데이터BIZ">데이터BIZ파트</option>
+                  </select>
+                </div>
+                <div class="space-y-1">
+                  <label class="text-[11px] font-bold text-slate-500">참여자 이름</label>
+                  <select id="select-name" required class="w-full py-2.5 px-3 bg-white border border-slate-200 rounded-2xl text-xs text-slate-800 focus:outline-none focus:border-korRed focus:ring-1 focus:ring-korRed font-medium">
+                    <option value="">-- 소속 우선 --</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Score Selector -->
+              <div class="grid grid-cols-2 gap-3">
+                <!-- Korea Score Selector -->
+                <div class="bg-white p-3 rounded-2xl border border-slate-200/50 flex flex-col items-center space-y-2">
+                  <span class="text-[10px] font-bold text-slate-400">대한민국 예상 득점</span>
+                  <div class="flex items-center justify-center space-x-3">
+                    <button type="button" onclick="adjustCount('kor', -1)" class="w-8 h-8 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center font-bold text-slate-600 hover:bg-slate-100 active:scale-90 transition-all">-</button>
+                    <span id="form-score-kor" class="text-xl font-black font-mono text-korRed min-w-[20px] text-center">0</span>
+                    <button type="button" onclick="adjustCount('kor', 1)" class="w-8 h-8 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center font-bold text-slate-600 hover:bg-slate-100 active:scale-90 transition-all">+</button>
+                  </div>
+                </div>
+
+                <!-- South Africa Score Selector -->
+                <div class="bg-white p-3 rounded-2xl border border-slate-200/50 flex flex-col items-center space-y-2">
+                  <span class="text-[10px] font-bold text-slate-400">남아공 예상 득점</span>
+                  <div class="flex items-center justify-center space-x-3">
+                    <button type="button" onclick="adjustCount('saf', -1)" class="w-8 h-8 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center font-bold text-slate-600 hover:bg-slate-100 active:scale-90 transition-all">-</button>
+                    <span id="form-score-saf" class="text-xl font-black font-mono text-safGreen min-w-[20px] text-center">0</span>
+                    <button type="button" onclick="adjustCount('saf', 1)" class="w-8 h-8 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center font-bold text-slate-600 hover:bg-slate-100 active:scale-90 transition-all">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bet Amount Option -->
+              <div class="space-y-2">
+                <label class="text-[11px] font-bold text-slate-500">커피값 동참 여부</label>
+                
+                <div class="grid grid-cols-2 gap-3">
+                  <button type="button" id="fee-opt-5k" onclick="selectMoneyOption(5000)" class="py-3 text-xs border-2 border-korRed text-korRed font-bold rounded-2xl active:scale-[0.98] transition-all bg-white flex flex-col items-center justify-center shadow-sm">
+                    <span>커피값 5,000원 동참 ☕</span>
+                    <span class="text-[9px] font-medium text-slate-400 mt-1">상금 정산 대상</span>
+                  </button>
+                  <button type="button" id="fee-opt-free" onclick="selectMoneyOption(0)" class="py-3 text-xs border border-slate-200 text-slate-500 rounded-2xl active:scale-[0.98] transition-all bg-white flex flex-col items-center justify-center shadow-sm">
+                    <span>단순 예측 참여 🤝</span>
+                    <span class="text-[9px] font-medium text-slate-400 mt-1">상금 배분 제외</span>
+                  </button>
+                </div>
+                <p id="fee-notice" class="text-[10px] text-slate-400 text-center leading-relaxed">※ 참가 회비 5,000원은 정답을 정확하게 맞춘 팀원들의 커피 지원에 사용됩니다.</p>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit" class="w-full py-3 bg-slate-800 hover:bg-slate-900 active:scale-95 rounded-2xl text-xs font-bold transition-all text-white flex items-center justify-center space-x-2 shadow-md">
+                <i class="fa-solid fa-paper-plane text-[10px]"></i>
+                <span>제출하기</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- SECTION 2: STATUS TAB -->
+        <div id="section-status" class="hidden space-y-4">
+          
+          <!-- Statistics Cards: Redesigned to be ultra-compact and slimmed down (Ref: Request 2) -->
+          <div id="stats-dashboard" class="flex divide-x divide-slate-100 bg-slate-50 border border-slate-200/50 rounded-2xl py-2 px-3 shadow-sm text-xs justify-around items-center">
+            <!-- Coffee Fund Card (Compact) -->
+            <div class="flex-1 flex items-center justify-center space-x-2 py-0.5">
+              <span class="text-[10px] font-extrabold text-amber-700 flex items-center space-x-1">
+                <i class="fa-solid fa-mug-hot text-[10px]"></i>
+                <span>누적 커피 지원금:</span>
+              </span>
+              <span id="stat-total-pot" class="text-xs font-black text-slate-800 font-mono">0원</span>
+            </div>
+            
+            <!-- Participants Card (Compact) -->
+            <div class="flex-1 flex items-center justify-center space-x-2 py-0.5">
+              <span class="text-[10px] font-extrabold text-blue-700 flex items-center space-x-1">
+                <i class="fa-solid fa-users text-[10px]"></i>
+                <span>참여 직원수:</span>
+              </span>
+              <span id="stat-participants" class="text-xs font-black text-slate-800 font-mono">0명</span>
+            </div>
+          </div>
+
+          <!-- Predictor List Dashboard -->
+          <div class="space-y-3">
+            <h2 class="text-xs font-black tracking-wide text-slate-500 flex items-center space-x-1.5 uppercase">
+              <i class="fa-solid fa-users-viewfinder text-slate-500"></i>
+              <span>동료 예측 현황판</span>
+            </h2>
+
+            <div id="bets-list-container" class="space-y-2.5">
+              <!-- Lists generated dynamically -->
+              <div class="text-center py-8 bg-slate-50 border border-dashed border-slate-200 rounded-2xl text-slate-400 text-xs">
+                <p>아직 등록된 팀원이 없습니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Opinion Analytics Charts -->
+          <div id="analytics-card" class="bg-slate-50 border border-slate-200/60 p-4 rounded-3xl space-y-3.5 hidden shadow-sm">
+            <h3 class="text-xs font-black text-slate-500 flex items-center space-x-1.5">
+              <i class="fa-solid fa-chart-pie text-slate-500"></i>
+              <span>우리 팀원들의 승리 예측 통계</span>
+            </h3>
+            
+            <div class="space-y-2.5">
+              <!-- Korea Win bar -->
+              <div class="space-y-1">
+                <div class="flex justify-between text-[10px] font-bold">
+                  <span class="text-slate-600">대한민국 승리 예측</span>
+                  <span id="chart-kor-pct" class="text-korRed font-bold">0%</span>
+                </div>
+                <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                  <div id="chart-kor-bar" class="bg-korRed h-full rounded-full" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <!-- Tie bar -->
+              <div class="space-y-1">
+                <div class="flex justify-between text-[10px] font-bold">
+                  <span class="text-slate-600">무승부 예측</span>
+                  <span id="chart-tie-pct" class="text-slate-400 font-bold">0%</span>
+                </div>
+                <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                  <div id="chart-tie-bar" class="bg-slate-400 h-full rounded-full" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <!-- Africa Win bar -->
+              <div class="space-y-1">
+                <div class="flex justify-between text-[10px] font-bold">
+                  <span class="text-slate-600">남아공 승리 예측</span>
+                  <span id="chart-saf-pct" class="text-safGreen font-bold">0%</span>
+                </div>
+                <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                  <div id="chart-saf-bar" class="bg-safGreen h-full rounded-full" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- TOAST POPUP -->
+    <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-slate-100 py-2.5 px-4 rounded-xl text-xs flex items-center space-x-2 shadow-2xl transition-all duration-300 opacity-0 translate-y-4 z-50">
+      <i class="fa-solid fa-circle-check text-emerald-400"></i>
+      <span id="toast-message">알림 메시지</span>
+    </div>
+
+    <!-- CUSTOM CONFIRMATION DIALOG -->
+    <div id="confirm-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+      <div class="bg-white p-5 rounded-2xl max-w-sm w-full space-y-4 shadow-xl border border-slate-100">
+        <div class="flex items-center space-x-2.5 text-korRed">
+          <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+          <h4 id="confirm-title" class="font-extrabold text-sm text-slate-800">알림</h4>
+        </div>
+        <p id="confirm-description" class="text-xs text-slate-500 leading-relaxed"></p>
+        <div class="flex space-x-2.5 pt-1">
+          <button id="confirm-btn-no" class="flex-1 py-2 bg-slate-100 text-slate-600 hover:bg-slate-200 text-xs font-bold rounded-xl border border-slate-200">취소</button>
+          <button id="confirm-btn-yes" class="flex-1 py-2 bg-korRed text-white font-bold text-xs rounded-xl hover:bg-korRed-dark">확인</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN PIN PASSCODE DIALOG -->
+    <div id="admin-pin-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+      <div class="bg-white p-5 rounded-2xl max-w-sm w-full space-y-4 shadow-xl border border-slate-100">
+        <div class="flex items-center space-x-2.5 text-slate-800">
+          <i class="fa-solid fa-lock text-slate-500"></i>
+          <h4 class="font-extrabold text-sm">동기화 관리자 비밀번호 확인</h4>
+        </div>
+        <p class="text-xs text-slate-500 leading-relaxed">AI 실시간 스코어 동기화를 진행하기 위해 관리자 인증번호를 입력해 주세요.</p>
+        <div>
+          <input id="input-admin-pin" type="password" placeholder="비밀번호 4자리" class="w-full py-2.5 px-3 bg-slate-50 border border-slate-200 rounded-xl text-center font-bold tracking-widest text-slate-800 focus:outline-none focus:border-korRed transition-all">
+        </div>
+        <div class="flex space-x-2.5 pt-1">
+          <button onclick="closeAdminPinModal()" class="flex-1 py-2 bg-slate-100 text-slate-600 hover:bg-slate-200 text-xs font-bold rounded-xl border border-slate-200">취소</button>
+          <button onclick="submitAdminPin()" class="flex-1 py-2 bg-slate-800 text-white font-bold text-xs rounded-xl hover:bg-slate-900">확인</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN WRENCH LOCK MODAL -->
+    <div id="admin-wrench-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+      <div class="bg-white p-5 rounded-2xl max-w-sm w-full space-y-4 shadow-xl border border-slate-100">
+        <div class="flex items-center space-x-2.5 text-slate-800">
+          <i class="fa-solid fa-screwdriver-wrench text-slate-500"></i>
+          <h4 class="font-extrabold text-sm">수동 제어 관리자 비밀번호</h4>
+        </div>
+        <p class="text-xs text-slate-500 leading-relaxed">수동 스코어 제어 패널을 잠금 해제하기 위해 관리자 코드를 입력해 주세요.</p>
+        <div>
+          <input id="input-wrench-pin" type="password" placeholder="비밀번호 4자리" class="w-full py-2.5 px-3 bg-slate-50 border border-slate-200 rounded-xl text-center font-bold tracking-widest text-slate-800 focus:outline-none focus:border-korRed transition-all">
+        </div>
+        <div class="flex space-x-2.5 pt-1">
+          <button onclick="closeAdminWrenchModal()" class="flex-1 py-2 bg-slate-100 text-slate-600 hover:bg-slate-200 text-xs font-bold rounded-xl border border-slate-200">취소</button>
+          <button onclick="submitAdminWrenchPin()" class="flex-1 py-2 bg-slate-800 text-white font-bold text-xs rounded-xl hover:bg-slate-900">확인</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GLOBAL MATCH PREDICT PROBABILITY MODAL -->
+    <div id="global-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+      <div class="bg-white p-5 rounded-2xl max-w-sm w-full space-y-4 shadow-xl border border-slate-100">
+        <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+          <h3 class="text-xs font-extrabold text-slate-700 flex items-center space-x-1.5">
+            <i class="fa-solid fa-chart-line text-korRed"></i>
+            <span>GLOBAL 실시간 매치 승리 확률</span>
+          </h3>
+          <button onclick="closeGlobalModal()" class="text-slate-400 hover:text-slate-600 w-7 h-7 flex items-center justify-center rounded-lg hover:bg-slate-50 active:scale-90 transition-all">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        
+        <div class="space-y-3 pt-2">
+          <!-- Main Polymarket distribution bar -->
+          <div class="flex h-5 rounded-lg overflow-hidden border border-slate-200 shadow-inner">
+            <div class="bg-gradient-to-r from-red-500 to-rose-400 flex items-center justify-center text-[10px] font-bold text-white transition-all" style="width: 59%">
+              대한민국 (59%)
+            </div>
+            <div class="bg-slate-300 flex items-center justify-center text-[10px] font-bold text-slate-700 transition-all" style="width: 25%">
+              무 (25%)
+            </div>
+            <div class="bg-gradient-to-r from-emerald-500 to-teal-400 flex items-center justify-center text-[10px] font-bold text-white transition-all" style="width: 18%">
+              남아공 (18%)
+            </div>
+          </div>
+
+          <!-- Sorted descending scores probabilities -->
+          <div class="space-y-2 pt-1 border-t border-slate-100">
+            <p class="text-[10px] font-black text-slate-500">📊 거래 마켓별 예측 스코어 확률 (높은 순)</p>
+            <div class="grid grid-cols-1 gap-1.5 text-[11px]">
+              <div class="flex items-center justify-between bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                <span class="font-medium text-slate-500">기타 스코어 조합</span>
+                <span class="font-extrabold text-slate-800 font-mono">43%</span>
+              </div>
+              <div class="flex items-center justify-between bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                <span class="font-medium text-slate-600">🤝 무승부 1 : 1</span>
+                <span class="font-extrabold text-slate-800 font-mono">15%</span>
+              </div>
+              <div class="flex items-center justify-between bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                <span class="font-medium text-slate-600">대한민국 1 : 0 승리</span>
+                <span class="font-extrabold text-slate-800 font-mono">14%</span>
+              </div>
+              <div class="flex items-center justify-between bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                <span class="font-medium text-slate-600">대한민국 2 : 1 승리</span>
+                <span class="font-extrabold text-korRed font-mono">12%</span>
+              </div>
+              <div class="flex items-center justify-between bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                <span class="font-medium text-slate-600">대한민국 2 : 0 승리</span>
+                <span class="font-extrabold text-slate-800 font-mono">10%</span>
+              </div>
+              <div class="flex items-center justify-between bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                <span class="font-medium text-slate-600">남아공 1 : 0 승리</span>
+                <span class="font-extrabold text-slate-800 font-mono">6%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAYMENT & FINAL CONFIRMATION MODAL -->
+    <div id="payment-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+      <div class="bg-white p-5 rounded-2xl max-w-sm w-full space-y-4 shadow-xl border border-slate-100">
+        <div class="text-center space-y-2">
+          <div class="w-12 h-12 bg-amber-50 rounded-full flex items-center justify-center text-amber-500 mx-auto border border-amber-100">
+            <i class="fa-solid fa-mug-hot text-xl"></i>
+          </div>
+          <h3 id="payment-modal-title" class="font-extrabold text-base text-slate-800">커피값 지원 안내</h3>
+        </div>
+        
+        <!-- Account detail box -->
+        <div id="payment-account-section" class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-center space-y-2.5">
+          <p class="text-xs font-bold text-slate-500">커피값 계좌 입금</p>
+          <p id="account-text" class="text-sm font-black text-slate-800 tracking-tight">국민은행 49290104001502 전인화</p>
+          <button onclick="copyAccountToClipboard()" class="py-1.5 px-3 bg-white border border-slate-200 hover:bg-slate-50 text-[11px] font-bold text-slate-600 rounded-lg shadow-sm flex items-center justify-center space-x-1 mx-auto active:scale-95 transition-all">
+            <i class="fa-regular fa-copy"></i>
+            <span>복사하기</span>
+          </button>
+        </div>
+
+        <!-- Free section representation -->
+        <div id="payment-free-section" class="hidden text-center text-xs text-slate-500 py-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+          단순 예측 참여(무료)로 최종 등록을 진행합니다.
+        </div>
+
+        <div class="text-center pt-1 border-t border-slate-100 space-y-2.5">
+          <p class="text-[11px] font-extrabold text-red-500">※ 최종 제출 시 수정이 불가합니다.</p>
+          <div class="flex space-x-2.5">
+            <button onclick="closePaymentModal()" class="flex-1 py-2.5 bg-slate-100 text-slate-600 hover:bg-slate-200 text-xs font-bold rounded-xl border border-slate-200">취소</button>
+            <button onclick="commitFinalBet()" class="flex-1 py-2.5 bg-slate-800 text-white font-bold text-xs rounded-xl hover:bg-slate-900 shadow-sm">최종 제출</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- USER AGREEMENT MERGE DATA MODAL -->
+    <div id="merge-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+      <div class="bg-white p-5 rounded-2xl max-w-sm w-full space-y-4 shadow-xl border border-slate-100">
+        <div class="flex items-center space-x-2.5 text-blue-600">
+          <i class="fa-solid fa-cloud-arrow-down text-lg"></i>
+          <h4 class="font-extrabold text-sm text-slate-800">동료의 데이터를 발견했습니다!</h4>
+        </div>
+        <p class="text-xs text-slate-500 leading-relaxed">팀원이 전달한 예측 목록이 링크에 포함되어 있습니다. 기존 리스트에 어떻게 병합할까요?</p>
+        <div class="flex flex-col space-y-2 pt-1">
+          <button onclick="resolveMerge('merge')" class="w-full py-2.5 bg-blue-600 text-white font-bold text-xs rounded-xl hover:bg-blue-700">
+            합치기 (기존 내역에 동료 예측 추가)
+          </button>
+          <button onclick="resolveMerge('overwrite')" class="w-full py-2.5 bg-slate-100 text-slate-700 font-bold text-xs rounded-xl hover:bg-slate-200 border border-slate-200">
+            덮어쓰기 (공유받은 내역만 새로 보기)
+          </button>
+          <button onclick="resolveMerge('cancel')" class="w-full py-2.5 bg-white text-slate-400 text-xs font-bold rounded-xl hover:text-slate-500">
+            무시하고 기존 내 데이터 유지
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE SEARCH SYNC OVERLAY -->
+    <div id="ai-loading-overlay" class="hidden fixed inset-0 bg-white/90 backdrop-blur-sm flex items-center justify-center z-50">
+      <div class="bg-white border border-slate-200 p-6 rounded-2xl shadow-xl max-w-xs text-center space-y-4 mx-4">
+        <div class="relative w-14 h-14 mx-auto">
+          <div class="absolute inset-0 rounded-full border-4 border-slate-100"></div>
+          <div class="absolute inset-0 rounded-full border-4 border-t-korRed animate-spin"></div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <i class="fa-solid fa-robot text-korRed text-lg"></i>
+          </div>
+        </div>
+        <div>
+          <h3 class="font-black text-sm text-slate-800">AI 경기 정보 실시간 수집 중</h3>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">구글 실시간 검색을 통해 2026 월드컵 한국 vs 남아공의 가장 최신 스코어보드를 가져오고 있습니다...</p>
+        </div>
+        <p class="text-[9px] text-slate-400 italic">수집 중에는 잠시만 기다려 주세요.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // DEPARTMENTS & TEAM MEMBERS DATA OBJECT (Request 3 & 2 - Personals properly ordered)
+    const teamMembersData = {
+      "장기보험지원실장": ["김종곤"],
+      "장기영업추진팀장": ["이원민"],
+      "장기영업전략": ["김은정", "이진혁", "이송이", "김동하", "고성혁"],
+      "영업제도": ["최민철", "김보근", "권혁민", "장승희", "김한나", "전인화"],
+      "데이터BIZ": ["이해연", "윤성웅", "최윤경", "박지선", "김찬호"]
+    };
+
+    // CORE GLOBAL STATE
+    let betsState = [];
+    let liveMatchState = {
+      status: "UPCOMING", // UPCOMING, LIVE, FINISHED
+      koreaScore: 0,
+      safricaScore: 0,
+      matchTime: "06.25 10:00",
+      lastUpdated: null,
+      lastFetchedTime: 0 // Epoch timestamp
+    };
+    
+    let selectedBetMoney = 5000; // Default: 5,000 KRW
+    let shareMergeData = null;
+    let pendingPrediction = null; // Caching prediction form details for final confirmation
+
+    // INITIALIZATION ON LOAD
+    window.onload = function() {
+      loadFromStorage();
+      checkShareHash();
+      updateUI();
+      
+      // Start background auto-updater check
+      startAutoFetchMonitor();
+    };
+
+    // TAB SELECTION CONTROLLER
+    function switchMainTab(tab) {
+      const tabRegBtn = document.getElementById('main-tab-register');
+      const tabStatBtn = document.getElementById('main-tab-status');
+      const sectionReg = document.getElementById('section-register');
+      const sectionStat = document.getElementById('section-status');
+
+      if (tab === 'register') {
+        tabRegBtn.className = "flex-1 py-2.5 text-center rounded-xl bg-white text-slate-800 shadow-sm transition-all flex items-center justify-center space-x-1.5 font-bold";
+        tabStatBtn.className = "flex-1 py-2.5 text-center rounded-xl text-slate-400 hover:text-slate-600 transition-all flex items-center justify-center space-x-1.5";
+        sectionReg.classList.remove('hidden');
+        sectionStat.classList.add('hidden');
+      } else {
+        tabRegBtn.className = "flex-1 py-2.5 text-center rounded-xl text-slate-400 hover:text-slate-600 transition-all flex items-center justify-center space-x-1.5";
+        tabStatBtn.className = "flex-1 py-2.5 text-center rounded-xl bg-white text-slate-800 shadow-sm transition-all flex items-center justify-center space-x-1.5 font-bold";
+        sectionReg.classList.add('hidden');
+        sectionStat.classList.remove('hidden');
+      }
+    }
+
+    // DYNAMICALLY POPULATE NAME OPTIONS BASED ON DEPT/PART SELECT
+    function populateNames() {
+      const partSelect = document.getElementById('select-part');
+      const nameSelect = document.getElementById('select-name');
+      const selectedPart = partSelect.value;
+
+      // Clear existing options except default
+      nameSelect.innerHTML = '<option value="">-- 이름 선택 --</option>';
+
+      if (selectedPart && teamMembersData[selectedPart]) {
+        teamMembersData[selectedPart].forEach(memberName => {
+          const option = document.createElement('option');
+          option.value = memberName;
+          option.textContent = memberName;
+          nameSelect.appendChild(option);
+        });
+      } else {
+        nameSelect.innerHTML = '<option value="">-- 소속 우선 --</option>';
+      }
+    }
+
+    // STORAGE HANDLERS
+    function saveToStorage() {
+      localStorage.setItem('wc_bets_v3', JSON.stringify(betsState));
+      localStorage.setItem('wc_match_state_v3', JSON.stringify(liveMatchState));
+    }
+
+    function loadFromStorage() {
+      const savedBets = localStorage.getItem('wc_bets_v3');
+      if (savedBets) {
+        betsState = JSON.parse(savedBets);
+      }
+      
+      const savedMatch = localStorage.getItem('wc_match_state_v3');
+      if (savedMatch) {
+        liveMatchState = JSON.parse(savedMatch);
+      } else {
+        liveMatchState = {
+          status: "UPCOMING",
+          koreaScore: 0,
+          safricaScore: 0,
+          matchTime: "06.25 10:00",
+          lastUpdated: "동기화 대기 중",
+          lastFetchedTime: 0
+        };
+      }
+    }
+
+    // CHECK ENCODED SHARE LINK IN HASH
+    function checkShareHash() {
+      const hash = window.location.hash;
+      if (hash && hash.startsWith('#data=')) {
+        try {
+          const encodedData = hash.substring(6);
+          const decodedString = decodeURIComponent(atob(encodedData));
+          const parsed = JSON.parse(decodedString);
+          if (parsed && Array.isArray(parsed.bets)) {
+            shareMergeData = parsed.bets;
+            document.getElementById('merge-modal').classList.remove('hidden');
+          }
+        } catch (e) {
+          showToast("공유 링크 파싱 중 오류가 발생했습니다.");
+        }
+        window.history.replaceState("", document.title, window.location.pathname + window.location.search);
+      }
+    }
+
+    // RESOLVE MERGE CHOICE
+    function resolveMerge(action) {
+      document.getElementById('merge-modal').classList.add('hidden');
+      if (!shareMergeData) return;
+
+      if (action === 'overwrite') {
+        betsState = [...shareMergeData];
+        saveToStorage();
+        updateUI();
+        showToast("공유된 예측 목록으로 새롭게 덮어썼습니다! 📁");
+      } else if (action === 'merge') {
+        shareMergeData.forEach(newBet => {
+          const existsIdx = betsState.findIndex(b => b.name === newBet.name);
+          if (existsIdx > -1) {
+            betsState[existsIdx] = newBet; 
+          } else {
+            betsState.push(newBet);
+          }
+        });
+        saveToStorage();
+        updateUI();
+        showToast("동료들의 예측 목록이 추가로 병합되었습니다! 🔗");
+      }
+      shareMergeData = null;
+    }
+
+    // FORM SCORE SPINNERS
+    function adjustCount(team, val) {
+      const el = document.getElementById(`form-score-${team}`);
+      let currentVal = parseInt(el.textContent) || 0;
+      currentVal = Math.max(0, currentVal + val);
+      el.textContent = currentVal;
+    }
+
+    // SELECT 5000 KRW or FREE (0 KRW)
+    function selectMoneyOption(amount) {
+      selectedBetMoney = amount;
+      
+      const opt5k = document.getElementById('fee-opt-5k');
+      const optFree = document.getElementById('fee-opt-free');
+      const notice = document.getElementById('fee-notice');
+
+      if (amount === 5000) {
+        opt5k.className = "py-3 text-xs border-2 border-korRed text-korRed font-bold rounded-2xl active:scale-[0.98] transition-all bg-white flex flex-col items-center justify-center shadow-sm";
+        optFree.className = "py-3 text-xs border border-slate-200 text-slate-500 rounded-2xl active:scale-[0.98] transition-all bg-white flex flex-col items-center justify-center shadow-sm";
+        notice.textContent = "※ 참가 회비 5,000원은 정답을 정확하게 맞춘 팀원들의 커피 지원에 사용됩니다.";
+      } else {
+        opt5k.className = "py-3 text-xs border border-slate-200 text-slate-500 rounded-2xl active:scale-[0.98] transition-all bg-white flex flex-col items-center justify-center shadow-sm";
+        optFree.className = "py-3 text-xs border-2 border-slate-400 text-slate-700 font-bold rounded-2xl active:scale-[0.98] transition-all bg-white flex flex-col items-center justify-center shadow-sm";
+        notice.textContent = "※ 커피값 지원 회비 없이 단순 점수 예측으로 참여합니다.";
+      }
+    }
+
+    // PRE-SUBMISSION TRIGGER
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const partSelect = document.getElementById('select-part');
+      const nameSelect = document.getElementById('select-name');
+      
+      const part = partSelect.value;
+      const name = nameSelect.value;
+      const korScore = parseInt(document.getElementById('form-score-kor').textContent) || 0;
+      const safScore = parseInt(document.getElementById('form-score-saf').textContent) || 0;
+
+      if (!part || !name) {
+        showToast("소속 파트와 참여자 이름을 선택해 주세요.");
+        return;
+      }
+
+      // Save to temporary cache state
+      pendingPrediction = {
+        name: name,
+        part: part,
+        kor: korScore,
+        saf: safScore,
+        money: selectedBetMoney
+      };
+
+      // Show Payment & final confirmation modal
+      openPaymentModal(selectedBetMoney);
+    }
+
+    // OPEN PAYMENT/CONFIRM MODAL
+    function openPaymentModal(money) {
+      const modal = document.getElementById('payment-modal');
+      const accountSection = document.getElementById('payment-account-section');
+      const freeSection = document.getElementById('payment-free-section');
+      const title = document.getElementById('payment-modal-title');
+
+      if (money === 5000) {
+        title.textContent = "커피값 동참 등록 안내";
+        accountSection.classList.remove('hidden');
+        freeSection.classList.add('hidden');
+      } else {
+        title.textContent = "단순 예측 등록 안내";
+        accountSection.classList.add('hidden');
+        freeSection.classList.remove('hidden');
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closePaymentModal() {
+      document.getElementById('payment-modal').classList.add('hidden');
+      pendingPrediction = null;
+    }
+
+    // COPY BANK ACCOUNT VALUE TO CLIPBOARD
+    function copyAccountToClipboard() {
+      const accountText = "국민은행 49290104001502 전인화";
+      copyToClipboard(accountText);
+    }
+
+    // SAVE THE COMPLETED FINAL ACTION
+    function commitFinalBet() {
+      if (!pendingPrediction) return;
+
+      const existsIdx = betsState.findIndex(b => b.name === pendingPrediction.name);
+      const newBet = {
+        id: existsIdx > -1 ? betsState[existsIdx].id : Date.now(),
+        ...pendingPrediction
+      };
+
+      if (existsIdx > -1) {
+        betsState[existsIdx] = newBet;
+        showToast(`${pendingPrediction.name}님의 예측이 수정되었습니다.`);
+      } else {
+        betsState.push(newBet);
+        showToast(`${pendingPrediction.name}님의 예측이 제출되었습니다!`);
+      }
+
+      // Reset form variables to defaults
+      document.getElementById('select-part').value = "";
+      document.getElementById('select-name').innerHTML = '<option value="">-- 소속 우선 --</option>';
+      document.getElementById('form-score-kor').textContent = "0";
+      document.getElementById('form-score-saf').textContent = "0";
+      selectMoneyOption(5000); // Back to coffee support default
+
+      saveToStorage();
+      updateUI();
+
+      // Automatically switch to the "예측 현황" tab
+      switchMainTab('status');
+
+      // Close confirm dialog
+      closePaymentModal();
+    }
+
+    // DELETE ACTION
+    function deleteBet(id) {
+      betsState = betsState.filter(b => b.id !== id);
+      saveToStorage();
+      updateUI();
+      showToast("예측 기록이 취소되었습니다.");
+    }
+
+    // OPEN GLOBAL OPTION PREDICTIONS
+    function openGlobalModal() {
+      document.getElementById('global-modal').classList.remove('hidden');
+    }
+
+    function closeGlobalModal() {
+      document.getElementById('global-modal').classList.add('hidden');
+    }
+
+    // PASSCODE VALIDATION BEFORE OPENING THE SCOREBOARD WRENCH CONTROL
+    function openAdminWrenchPinModal() {
+      document.getElementById('admin-wrench-modal').classList.remove('hidden');
+      document.getElementById('input-wrench-pin').value = "";
+      document.getElementById('input-wrench-pin').focus();
+    }
+
+    function closeAdminWrenchModal() {
+      document.getElementById('admin-wrench-modal').classList.add('hidden');
+    }
+
+    function submitAdminWrenchPin() {
+      const pinValue = document.getElementById('input-wrench-pin').value;
+      if (pinValue === "3231") {
+        closeAdminWrenchModal();
+        toggleManualScores(); // Toggle Manual Overlay
+      } else {
+        showToast("비밀번호가 올바르지 않습니다. (인증 실패) 🔒");
+      }
+    }
+
+    // RENDER INTERFACES & MATHEMATICS CALCULATOR
+    function updateUI() {
+      // Update Match Score Header Card - Swapped Left & Right
+      document.getElementById('live-score-kor').textContent = liveMatchState.koreaScore;
+      document.getElementById('live-score-saf').textContent = liveMatchState.safricaScore;
+      
+      // Prevent "경기 전" duplication from matchTime (Request 2)
+      if (liveMatchState.status === 'UPCOMING') {
+        document.getElementById('live-match-time').textContent = "06.25 10:00";
+      } else {
+        document.getElementById('live-match-time').textContent = liveMatchState.matchTime;
+      }
+      
+      document.getElementById('last-updated-time').textContent = `최종 동기화: ${liveMatchState.lastUpdated || '대기 중'}`;
+
+      // Live Badge text logic inside central block
+      const matchBadge = document.getElementById('match-badge');
+      if (liveMatchState.status === 'LIVE') {
+        matchBadge.className = "px-3 py-0.5 rounded-full text-[9.5px] font-black tracking-wide bg-red-500 text-white animate-pulse";
+        matchBadge.textContent = "LIVE";
+      } else if (liveMatchState.status === 'FINISHED') {
+        matchBadge.className = "px-3 py-0.5 rounded-full text-[9.5px] font-black tracking-wide bg-slate-600 text-slate-100";
+        matchBadge.textContent = "종료";
+      } else {
+        matchBadge.className = "px-3 py-0.5 rounded-full text-[9.5px] font-black tracking-wide bg-[#00e699] text-[#002fbe]";
+        matchBadge.textContent = "경기전";
+      }
+
+      // Calculate tab elements
+      const totalParticipants = betsState.length;
+      let totalPot = 0;
+      betsState.forEach(b => {
+        totalPot += b.money;
+      });
+
+      document.getElementById('stat-participants').textContent = totalParticipants + "명";
+      document.getElementById('stat-total-pot').textContent = totalPot.toLocaleString('ko-KR') + "원";
+
+      // Render Predicting Team Lists
+      const container = document.getElementById('bets-list-container');
+      container.innerHTML = "";
+
+      if (betsState.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 bg-slate-50 border border-dashed border-slate-200 rounded-2xl text-slate-400 text-xs">
+            <p>아직 등록된 팀원이 없습니다.</p>
+          </div>
+        `;
+        document.getElementById('analytics-card').classList.add('hidden');
+        return;
+      }
+
+      // Calculate winners who paid the entry fee
+      const paidExactWinners = betsState.filter(b => b.kor === liveMatchState.koreaScore && b.saf === liveMatchState.safricaScore && b.money > 0);
+      const isWinnerExisted = paidExactWinners.length > 0;
+      const payoutPerWinner = isWinnerExisted ? Math.floor(totalPot / paidExactWinners.length) : 0;
+
+      // Render Flat List representing all colleagues
+      betsState.forEach(bet => {
+        const isExactMatch = bet.kor === liveMatchState.koreaScore && bet.saf === liveMatchState.safricaScore;
+        const totalGoalsPredicted = bet.kor + bet.saf;
+        const liveTotalGoals = liveMatchState.koreaScore + liveMatchState.safricaScore;
+        const isNearMatch = !isExactMatch && Math.abs(totalGoalsPredicted - liveTotalGoals) <= 1;
+
+        let borderStyle = "border-slate-100 bg-white";
+        let badgeHtml = "";
+
+        if (isExactMatch) {
+          borderStyle = "border-amber-300 bg-amber-50/20";
+          badgeHtml = `
+            <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-amber-100 text-amber-700 border border-amber-200 flex items-center space-x-1">
+              <i class="fa-solid fa-crown text-[8px] animate-bounce"></i>
+              <span>정확히 일치! 🎯</span>
+            </span>
+          `;
+        } else if (isNearMatch) {
+          borderStyle = "border-slate-200 bg-slate-50/20";
+          badgeHtml = `
+            <span class="px-2 py-0.5 rounded-full text-[9px] font-medium bg-blue-50 text-blue-600 border border-blue-100">
+              득점 근접 ⚽
+            </span>
+          `;
+        } else {
+          badgeHtml = `
+            <span class="px-2 py-0.5 rounded-full text-[9px] font-medium bg-slate-100 text-slate-400 border border-slate-200">
+              낙첨 ❌
+            </span>
+          `;
+        }
+
+        // Display Expected payout text if exactly correct and did pay
+        let payoutText = "";
+        if (isExactMatch) {
+          if (bet.money > 0) {
+            payoutText = `<span class="text-[10px] font-extrabold text-amber-600 block">예상 정산금: ${payoutPerWinner.toLocaleString('ko-KR')}원</span>`;
+          } else {
+            payoutText = `<span class="text-[10px] font-medium text-slate-400 block">정산제외(무료)</span>`;
+          }
+        }
+
+        // Structural formatting for part/dept tags
+        let mappedPartTitle = bet.part;
+        if (teamMembersData[bet.part]) {
+          if (bet.part !== "장기영업추진팀장" && bet.part !== "장기보험지원실장") {
+            mappedPartTitle = bet.part + "파트";
+          }
+        }
+
+        // Coffee participation check icon/indicator
+        const isCoffeePaid = bet.money > 0;
+        const displayNameString = isCoffeePaid ? `${bet.name} ☕` : bet.name;
+        const feeStatusText = isCoffeePaid 
+          ? `<span class="text-emerald-600 font-bold flex items-center space-x-0.5"><span>커피 지원금 동참</span></span>`
+          : `<span class="text-slate-400">단순 예측 참여</span>`;
+
+        const card = document.createElement('div');
+        card.className = `flex justify-between items-center p-3 rounded-2xl border ${borderStyle} shadow-sm transition-all`;
+        card.innerHTML = `
+          <div class="flex items-center space-x-3">
+            <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-black text-slate-600 text-xs select-none">
+              ${bet.name.charAt(0)}
+            </div>
+            <div>
+              <div class="flex items-center space-x-1.5">
+                <h4 class="text-xs font-bold text-slate-800">${displayNameString} <span class="text-[9px] text-slate-400 font-normal">(${mappedPartTitle})</span></h4>
+                ${badgeHtml}
+              </div>
+              <p class="text-[10px] text-slate-500">${feeStatusText}</p>
+            </div>
+          </div>
+
+          <div class="flex items-center space-x-3">
+            <div class="text-right">
+              <p class="text-sm font-black font-mono tracking-wider ${isExactMatch ? 'text-amber-600' : 'text-slate-700'}">${bet.kor} <span class="text-[10px] font-normal text-slate-300">:</span> ${bet.saf}</p>
+              ${payoutText}
+            </div>
+            <button onclick="deleteBet(${bet.id})" class="w-7 h-7 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-400 hover:text-red-500 hover:bg-red-50 active:scale-95 transition-all">
+              <i class="fa-solid fa-xmark text-xs"></i>
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      // Update Opinion distribution Charts
+      document.getElementById('analytics-card').classList.remove('hidden');
+      let korWins = 0, ties = 0, safWins = 0;
+      betsState.forEach(bet => {
+        if (bet.kor > bet.saf) korWins++;
+        else if (bet.kor === bet.saf) ties++;
+        else safWins++;
+      });
+
+      const korPct = Math.round((korWins / totalParticipants) * 100) || 0;
+      const tiePct = Math.round((ties / totalParticipants) * 100) || 0;
+      const safPct = Math.round((safWins / totalParticipants) * 100) || 0;
+
+      document.getElementById('chart-kor-pct').textContent = korPct + "%";
+      document.getElementById('chart-kor-bar').style.width = korPct + "%";
+
+      document.getElementById('chart-tie-pct').textContent = tiePct + "%";
+      document.getElementById('chart-tie-bar').style.width = tiePct + "%";
+
+      document.getElementById('chart-saf-pct').textContent = safPct + "%";
+      document.getElementById('chart-saf-bar').style.width = safPct + "%";
+    }
+
+    // BACKGROUND AUTOMATIC SYNC MONITOR WITH SPECIFIC TIME-AWARE SCHEDULER (Request 2)
+    function startAutoFetchMonitor() {
+      checkAndAutoFetch();
+      // Runs check dynamically every 30 seconds to determine whether we are under 1-hour or 5-minute schedule
+      setInterval(checkAndAutoFetch, 30000);
+    }
+
+    async function checkAndAutoFetch() {
+      const nowEpoch = Date.now();
+      
+      // Target specific threshold time: June 25, 2026, 09:30 AM KST (Request 2)
+      const thresholdEpoch = new Date("2026-06-25T09:30:00+09:00").getTime();
+      
+      // Determine the dynamic expiry interval based on current time relation to 6/25 09:30 AM KST
+      let expiryInterval;
+      if (nowEpoch < thresholdEpoch) {
+        // Before 9:30 AM KST on 6/25 -> 1 Hour interval
+        expiryInterval = 60 * 60 * 1000;
+      } else {
+        // After 9:30 AM KST on 6/25 -> 5 Minutes interval
+        expiryInterval = 5 * 60 * 1000;
+      }
+
+      const timeSinceLastFetch = nowEpoch - liveMatchState.lastFetchedTime;
+
+      if (timeSinceLastFetch >= expiryInterval || !liveMatchState.lastFetchedTime) {
+        await executeBackgroundFetch();
+      }
+    }
+
+    // PIN MODAL FOR SYSTEM SYNC BUTTON
+    function openAdminPinModal() {
+      document.getElementById('admin-pin-modal').classList.remove('hidden');
+      document.getElementById('input-admin-pin').value = "";
+      document.getElementById('input-admin-pin').focus();
+    }
+
+    function closeAdminPinModal() {
+      document.getElementById('admin-pin-modal').classList.add('hidden');
+    }
+
+    async function submitAdminPin() {
+      const pinValue = document.getElementById('input-admin-pin').value;
+      if (pinValue === "3231") {
+        closeAdminPinModal();
+        await triggerImmediateFetch();
+      } else {
+        showToast("비밀번호가 올바르지 않습니다. (인증 실패) 🔒");
+      }
+    }
+
+    async function triggerImmediateFetch() {
+      await executeBackgroundFetch(true);
+    }
+
+    // CALL GEMINI FOR REAL-TIME WORLD CUP DATA
+    async function executeBackgroundFetch(isManualTrigger = false) {
+      if (isManualTrigger) {
+        document.getElementById('ai-loading-overlay').classList.remove('hidden');
+      }
+
+      try {
+        const result = await fetchLiveScoreFromGemini();
+        
+        if (result) {
+          liveMatchState.koreaScore = result.koreaScore ?? 0;
+          liveMatchState.safricaScore = result.safricaScore ?? 0;
+          liveMatchState.status = result.status || "UPCOMING";
+          
+          if (result.status === 'UPCOMING') {
+            liveMatchState.matchTime = "06.25 10:00";
+          } else {
+            liveMatchState.matchTime = result.matchTime || "06.25 10:00";
+          }
+          
+          liveMatchState.lastFetchedTime = Date.now();
+          liveMatchState.lastUpdated = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) + " (AI 동기화)";
+
+          saveToStorage();
+          updateUI();
+          
+          if (isManualTrigger) {
+            showToast(`실시간 점수 동기화 성공! (${result.koreaScore}:${result.safricaScore})`);
+          }
+        }
+      } catch (error) {
+        console.error("AI Auto Fetch Error:", error);
+        if (isManualTrigger) {
+          showToast("일시적으로 AI 스코어를 가져오지 못했습니다. 수동 모드를 이용하세요.");
+        }
+      } finally {
+        if (isManualTrigger) {
+          document.getElementById('ai-loading-overlay').classList.add('hidden');
+        }
+      }
+    }
+
+    async function fetchLiveScoreFromGemini() {
+      const apiKey = ""; // runtime environment injects this
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+      
+      const promptText = `Please search the web for the real-time live score of the 2026 FIFA World Cup match between South Korea (Republic of Korea) and South Africa, played on June 25, 2026. Return the current status (UPCOMING, LIVE, or FINISHED), South Korea's goals, and South Africa's goals. If the game hasn't started yet relative to the current live moment, return scores as 0-0 and status as UPCOMING.`;
+
+      const payload = {
+        contents: [{
+          parts: [{ text: promptText }]
+        }],
+        tools: [{ "google_search": {} }],
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              status: { type: "STRING", enum: ["UPCOMING", "LIVE", "FINISHED"] },
+              koreaScore: { type: "INTEGER" },
+              safricaScore: { type: "INTEGER" },
+              matchTime: { type: "STRING", description: "Current time like '전반 15분', '후반 32분', '경기 전', '종료'" },
+              headline: { type: "STRING", description: "짧은 경기 요약 (한국어 1문장)" }
+            },
+            required: ["status", "koreaScore", "safricaScore", "matchTime"]
+          }
+        }
+      };
+
+      let delay = 1000;
+      for (let attempt = 1; attempt <= 4; attempt++) {
+        try {
+          const response = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          
+          if (!response.ok) throw new Error("서버 응답 오류");
+          
+          const responseData = await response.json();
+          const text = responseData.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error("파싱 에러");
+          
+          return JSON.parse(text);
+        } catch (err) {
+          if (attempt === 4) throw err;
+          await new Promise(resolve => setTimeout(resolve, delay));
+          delay *= 2;
+        }
+      }
+    }
+
+    // TOGGLE MANUAL SCORE PANEL
+    function toggleManualScores() {
+      const panel = document.getElementById('manual-score-panel');
+      panel.classList.toggle('hidden');
+      
+      document.getElementById('input-manual-kor').value = liveMatchState.koreaScore;
+      document.getElementById('input-manual-saf').value = liveMatchState.safricaScore;
+      document.getElementById('select-manual-status').value = liveMatchState.status;
+    }
+
+    function applyManualScore() {
+      const kor = parseInt(document.getElementById('input-manual-kor').value) || 0;
+      const saf = parseInt(document.getElementById('input-manual-saf').value) || 0;
+      const status = document.getElementById('select-manual-status').value;
+
+      liveMatchState.koreaScore = kor;
+      liveMatchState.safricaScore = saf;
+      liveMatchState.status = status;
+      liveMatchState.lastFetchedTime = Date.now(); // override auto fetch timer
+      liveMatchState.lastUpdated = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) + " (수동)";
+      
+      if (status === 'LIVE') {
+        liveMatchState.matchTime = "경기 진행 중";
+      } else if (status === 'FINISHED') {
+        liveMatchState.matchTime = "최종 종료";
+      } else {
+        liveMatchState.matchTime = "06.25 10:00";
+      }
+
+      saveToStorage();
+      updateUI();
+      document.getElementById('manual-score-panel').classList.add('hidden');
+      showToast("수동 스코어가 경기판에 정상 반영되었습니다!");
+    }
+
+    // ROBUST CLIPBOARD COPY
+    function copyToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("클립보드에 성공적으로 복사되었습니다! 📋");
+        }).catch(err => {
+          fallbackCopyToClipboard(text);
+        });
+      } else {
+        fallbackCopyToClipboard(text);
+      }
+    }
+
+    function fallbackCopyToClipboard(text) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed"; 
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        const successful = document.execCommand('copy');
+        if (successful) {
+          showToast("클립보드에 성공적으로 복사되었습니다! 📋");
+        } else {
+          showToast("복사에 실패했습니다. 직접 복사해 주세요.");
+        }
+      } catch (err) {
+        showToast("브라우저 환경 제한으로 복사에 실패했습니다.");
+      }
+      document.body.removeChild(textArea);
+    }
+
+    // CONFIRM MODAL CONTROLLERS
+    let confirmYesCallback = null;
+
+    function openConfirmModal(title, description, onYes, readOnly = false) {
+      const modal = document.getElementById('confirm-modal');
+      const titleEl = document.getElementById('confirm-title');
+      const descEl = document.getElementById('confirm-description');
+      const btnYes = document.getElementById('confirm-btn-yes');
+      const btnNo = document.getElementById('confirm-btn-no');
+
+      titleEl.textContent = title;
+      descEl.textContent = description;
+      
+      if (readOnly) {
+        btnNo.classList.add('hidden');
+        btnYes.textContent = "확인";
+        confirmYesCallback = () => { modal.classList.add('hidden'); };
+      } else {
+        btnNo.classList.remove('hidden');
+        btnYes.textContent = "확인";
+        confirmYesCallback = () => {
+          if (onYes) onYes();
+          modal.classList.add('hidden');
+        };
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    document.getElementById('confirm-btn-yes').addEventListener('click', () => {
+      if (confirmYesCallback) confirmYesCallback();
+    });
+    document.getElementById('confirm-btn-no').addEventListener('click', () => {
+      document.getElementById('confirm-modal').classList.add('hidden');
+    });
+
+    // TOAST POPUP DISPLAY
+    let toastTimeout = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toast-message');
+
+      text.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
